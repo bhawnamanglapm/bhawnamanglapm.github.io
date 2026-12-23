@@ -19,6 +19,10 @@ numbers are owner-reported, which come from modeled datasets, and where the site
 
 - **Static site:** hand-written `index.html`, `styles.css`, `script.js`, served by GitHub Pages. No build step.
 - **Case-study pages and demos:** under `projects/` (dashboards, wireframes, datasets, generators).
+- **Fintech Problem Atlas:** `fintech-problems.html` lists 173 financial products from
+  `projects/fintech-problem-atlas/financial_services_categories.json`. The page reads `data.js` in the same folder,
+  which is that JSON wrapped in one line of script so the page also opens from disk. After editing the JSON,
+  regenerate `data.js`. Turnaround times in the data are estimates; news items link to their sources.
 - **"Ask about Bhawna" chatbot:** `chatbot.js` calls a Cloudflare Worker (`cf-worker/`) that answers from a fixed
   fact sheet using Cloudflare's free Workers AI. It can be wrong; it is limited to the facts in `worker.js`.
 - **Worker limits:** it accepts requests only from this site's origin and refuses oversized bodies. That is not
