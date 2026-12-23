@@ -1,12 +1,12 @@
 # Bhawna Mangla — Product Portfolio
 
-Senior Product Manager · Fintech & B2B Platforms · Gurugram, India
+Product Manager · Fintech & B2B Platforms · Gurugram, India
 
 🔗 **Live site:** [bhawnamanglapm.github.io](https://bhawnamanglapm.github.io)
 
 ## What's inside (as described by the owner)
-- **PCMS** — 0→1 partner commission management system at Bajaj Finance (₹50,000 Cr+ deposit book)
-- **Partner Portal revamp** — onboarding TAT cut from 7 days to 1 day
+- **PCMS** — 0→1 Payout Calculation Management System at Bajaj Finserv, automating payouts for 5,000+ partners
+- **Partner Portal revamp** — partner onboarding cut from 7 days to 1 day; portal adoption from 2% to 45%
 - **Partner Distribution OS** — flagship case study with full PRD & artifact suite
 - **Weft** — Chrome MV3 extension for AI workflow intelligence (personal build)
 - **90 Days to AI PM** — newsletter documenting the platform PM → AI PM transition

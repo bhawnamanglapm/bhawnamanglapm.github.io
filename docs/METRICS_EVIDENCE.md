@@ -13,9 +13,9 @@ labeled as owner-reported.
 | 1 | SmartSites turnaround 10 days to 2 days; 30+ concurrent projects; 40-person team | `index.html`, chatbot prompt | None | |
 | 2 | 20+ training sessions for 30+ employees | `index.html`, chatbot prompt | None | |
 | 3 | Tooling negotiation, about 50% cost reduction | `index.html` | None; not in the chatbot prompt | |
-| 4 | Partner Portal adoption "about 5% to 45%+" | `index.html` | None | |
-| 5 | FD booking turnaround 7 days to 1 day (86%) | `index.html` | None | |
-| 6 | Partner Onboarding turnaround 7 days to 1 day (about 85%) | `index.html`, `README.md` | None | |
+| 4 | Partner Portal adoption 2% to 45% (owner confirmed, 23 Dec 2026) | `index.html` | None | |
+| 5 | Removed 23 Dec 2026: FD booking 7 days to 1 day. Owner confirmed the figure measures partner onboarding (row 6) | none | n/a | |
+| 6 | Partner Onboarding turnaround 7 days to 1 day (86%) | `index.html`, `README.md` | None | |
 | 7 | PCMS payouts for 5,000+ partners; about 90% less manual effort | `index.html` | None | |
 | 8 | Customer Portal: 50,000+ customers, 40% more self-service transactions | `index.html` | None | |
 | 9 | 35+ cross-functional stakeholders | `index.html` | None | |
@@ -27,15 +27,12 @@ labeled as owner-reported.
 ## 2. Conflicts between what the site says and what the chatbot says
 
 The chatbot (`cf-worker/worker.js`) answers visitors from its own copy of the facts. Where the two differ,
-visitors get a different answer from the chatbot than from the page. **Owner: pick the correct figure for each,
-then make both match.**
+visitors get a different answer from the chatbot than from the page. The rows marked resolved were settled by the owner.
 
 | Topic | Page says | Chatbot prompt says |
 |---|---|---|
-| Portal adoption baseline | "about 5% to 45%+" (rows 4) | "from 2% to 45%" |
-| What the 7-day to 1-day cut applies to | Both FD booking (row 5) and Partner Onboarding (row 6); `README.md` says onboarding | FD booking only, attributed to PCMS |
-| Sales-team efficiency and fraud risk | Not on the page | "30% gain in sales-team efficiency", "cut fraud risk by 20%" |
-| Page-only claims the chatbot lacks | 90% less manual effort, 5,000+ partners, 40% self-service gain, 50% tooling saving | Not mentioned |
+| Adoption baseline, 7-day to 1-day label, sales efficiency and fraud risk | Resolved 23 Dec 2026 | Resolved in `worker.js`; live only after `wrangler deploy` |
+| Page-only claims the chatbot lacks | 40% self-service gain, 50% tooling saving | Not mentioned |
 | Contact phone number | Shown on the page | In the prompt, so the chatbot can repeat it |
 
 ## 3. Modeled and simulated figures (labeled as such on the page)
