@@ -16,7 +16,7 @@
         '<div class="chatbot-head">' +
           '<div>' +
             '<div class="chatbot-title">Ask about Bhawna</div>' +
-            '<div class="chatbot-subtitle">AI assistant, trained on this portfolio</div>' +
+            '<div class="chatbot-subtitle">AI assistant · can make mistakes</div>' +
           '</div>' +
           '<button class="chatbot-close" type="button" aria-label="Close chat">' +
             '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>' +
@@ -44,6 +44,22 @@
     var opened = false;
     var greeted = false;
 
+    // Replies are shown as plain text, so turn any Markdown into readable text.
+    function plain(text){
+      return String(text)
+        .replace(/\[([^\]]+)\]\((?:mailto:)?([^)\s]+)\)/g, function(m, label, url){
+          return label === url ? label : label + ' (' + url.replace(/^https?:\/\/(www\.)?/, '') + ')';
+        })
+        .replace(/\*\*([^*]+)\*\*/g, '$1')
+        .replace(/^#{1,6}\s+/gm, '')
+        .replace(/^\s*[*-]\s+/gm, '• ')
+        .trim();
+    }
+
+    // On touch screens, focusing the box would pop up the keyboard over the page.
+    var canHover = !window.matchMedia || window.matchMedia('(hover: hover)').matches;
+    function focusInput(){ if(canHover && opened) input.focus(); }
+
     function addBubble(role, text){
       var bubble = document.createElement('div');
       bubble.className = 'chatbot-bubble chatbot-bubble--' + role;
@@ -62,6 +78,13 @@
       return bubble;
     }
 
+    // The backend refuses large requests, so send only the last few short turns.
+    function recentHistory(){
+      return history.slice(0, -1).slice(-6).map(function(m){
+        return { role: m.role, content: m.content.slice(0, 600) };
+      });
+    }
+
     function setBusy(busy){
       input.disabled = busy;
       sendBtn.disabled = busy;
@@ -74,9 +97,9 @@
       opened = true;
       if(!greeted){
         greeted = true;
-        addBubble('assistant', "Hi! I'm an AI assistant trained on Bhawna's portfolio. Ask me about her experience, case studies, or skills — try “What did she build at Bajaj Finserv?”");
+        addBubble('assistant', "Hi! I'm an AI assistant that knows Bhawna's portfolio. Ask me about her experience, case studies, or skills — try “What did she build at Bajaj Finserv?”");
       }
-      input.focus();
+      focusInput();
     }
 
     function closePanel(){
@@ -110,7 +133,7 @@
           typingBubble.remove();
           addBubble('assistant', OFFLINE_MESSAGE);
           setBusy(false);
-          input.focus();
+          focusInput();
         }, 400);
         return;
       }
@@ -118,7 +141,7 @@
       fetch(WORKER_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message: text, history: history.slice(0, -1) })
+        body: JSON.stringify({ message: text, history: recentHistory() })
       })
         .then(function(res){
           return res.json().then(function(data){
@@ -128,24 +151,22 @@
         .then(function(result){
           typingBubble.remove();
           if(result.ok && result.data && result.data.reply){
-            addBubble('assistant', result.data.reply);
-            history.push({ role: 'assistant', content: result.data.reply });
+            var reply = plain(result.data.reply);
+            addBubble('assistant', reply);
+            history.push({ role: 'assistant', content: reply });
           } else {
-            // TEMP DEBUG: surfacing the real error instead of the friendly
-            // fallback while we track down the deploy issue. Revert to
-            // OFFLINE_MESSAGE once the chatbot is confirmed working.
-            var detail = result.data && (result.data.error || result.data.detail);
-            addBubble('assistant', 'Debug — HTTP ' + result.status + (detail ? ': ' + detail : ' (no error detail in response body)'));
+            history.pop();
+            addBubble('assistant', OFFLINE_MESSAGE);
           }
         })
-        .catch(function(err){
+        .catch(function(){
           typingBubble.remove();
-          // TEMP DEBUG: same as above, revert once fixed.
-          addBubble('assistant', 'Debug — request failed before a response came back: ' + (err && err.message ? err.message : String(err)));
+          history.pop();
+          addBubble('assistant', OFFLINE_MESSAGE);
         })
         .finally(function(){
           setBusy(false);
-          input.focus();
+          focusInput();
         });
     });
   });

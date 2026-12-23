@@ -698,6 +698,8 @@
     background:var(--ink-2);border:1px solid var(--line);border-radius:16px;
     box-shadow:var(--shadow-hover);display:flex;flex-direction:column;overflow:hidden;
   }
+  /* display:flex above would otherwise override the hidden attribute and keep the panel open */
+  .chatbot-panel[hidden]{display:none}
   .chatbot-head{
     display:flex;align-items:center;justify-content:space-between;gap:10px;
     padding:14px 16px;border-bottom:1px solid var(--line);background:var(--ink);
@@ -741,7 +743,15 @@
   .chatbot-send:disabled,.chatbot-input:disabled{opacity:.6;cursor:not-allowed}
   .chatbot-send svg{width:15px;height:15px}
 
-  @media (max-width:480px){
-    .chatbot-root{right:14px;bottom:14px}
-    .chatbot-panel{width:calc(100vw - 28px);height:calc(100vh - 120px);bottom:66px}
+  @media (max-width:600px){
+    .chatbot-root{right:14px;bottom:calc(14px + env(safe-area-inset-bottom, 0px))}
+    .chatbot-toggle{width:48px;height:48px}
+    .chatbot-toggle-icon{width:21px;height:21px}
+    /* Compact card: the page stays visible behind it */
+    .chatbot-panel{width:calc(100vw - 28px);max-width:380px;height:55vh;height:min(420px,55dvh);max-height:none;bottom:58px}
+    .chatbot-close{width:40px;height:40px}
+    .chatbot-send{width:42px;height:42px}
+    /* 16px stops iPhones zooming the page when the box is tapped */
+    .chatbot-input{font-size:16px;min-width:0}
   }
+  @media print{.chatbot-root{display:none}}
