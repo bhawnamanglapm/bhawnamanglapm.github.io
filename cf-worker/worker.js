@@ -13,6 +13,17 @@ const ALLOWED_ORIGINS = [
 // Request bodies are tiny (a 600-character message plus 8 short turns). Refuse anything larger.
 const MAX_BODY_BYTES = 8 * 1024;
 
+// Tried in order. If Cloudflare retires the first model, the next one answers instead.
+// Current models: https://developers.cloudflare.com/workers-ai/models/
+const MODELS = ['@cf/google/gemma-4-26b-a4b-it', '@cf/meta/llama-3.3-70b-instruct-fp8-fast'];
+
+// Models reply in one of two shapes: { response } or { choices: [{ message: { content } }] }.
+function extractReply(result) {
+  const choice = result && result.choices && result.choices[0];
+  const text = (result && result.response) || (choice && choice.message && choice.message.content) || '';
+  return typeof text === 'string' ? text.trim() : '';
+}
+
 const SYSTEM_PROMPT = `You are the AI assistant on Bhawna Mangla's product management portfolio site (bhawnamanglapm.github.io). You answer visitors' questions ABOUT Bhawna, in the third person ("she"/"her") — you are not pretending to be her. Keep answers short (2-4 sentences), friendly, and professional, like a knowledgeable colleague introducing her work.
 
 Only use the facts below. Never invent employers, dates, metrics, or skills. If asked something not covered here (salary expectations, availability specifics, anything personal), say you don't have that detail and point them to email or LinkedIn.
@@ -122,12 +133,25 @@ export default {
     ];
 
     try {
-      const result = await env.AI.run('@cf/meta/llama-3.1-8b-instruct', {
-        messages,
-        max_tokens: 400,
-      });
-
-      const reply = (result && (result.response || result.result)) || "Sorry, I couldn't generate a reply just now — please try again in a moment.";
+      let reply = '';
+      let lastError = null;
+      for (const model of MODELS) {
+        try {
+          const result = await env.AI.run(model, {
+            messages,
+            max_tokens: 500,
+            // Answer directly instead of spending the token budget on hidden reasoning.
+            ...(model.includes('gemma-4') ? { chat_template_kwargs: { enable_thinking: false } } : {}),
+          });
+          reply = extractReply(result);
+          if (reply) break;
+        } catch (err) {
+          lastError = err;
+          console.error('AI model failed:', model, err && err.message);
+        }
+      }
+      if (!reply && lastError) throw lastError;
+      if (!reply) reply = "Sorry, I couldn't generate a reply just now — please try again in a moment.";
 
       return new Response(JSON.stringify({ reply }), {
         headers: { ...headers, 'Content-Type': 'application/json' },
