@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YNBV84LN1W"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YNBV84LN1W');
+</script>
+
+<title>Fintech Problem Atlas | Bhawna Mangla</title>
+<meta name="description" content="173 financial-services products mapped end to end: how each works, where it breaks, the B2B product a company in that space needs, and the manual internal job worth automating.">
+
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+<link rel="canonical" href="https://bhawnamanglapm.github.io/fintech-problems.html">
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bhawnamanglapm.github.io/fintech-problems.html">
+<meta property="og:title" content="Fintech Problem Atlas | Bhawna Mangla">
+<meta property="og:description" content="173 financial-services products mapped end to end: how each works, where it breaks, the B2B product it needs, and the manual job worth automating.">
+<meta property="og:image" content="https://bhawnamanglapm.github.io/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Fintech Problem Atlas | Bhawna Mangla">
+<meta name="twitter:description" content="173 financial-services products mapped end to end: how each works, where it breaks, the B2B product it needs, and the manual job worth automating.">
+<meta name="twitter:image" content="https://bhawnamanglapm.github.io/og-image.jpg">
+
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#5B0A15">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+
+<style>
+  .atlas-stats{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 28px}
+  .atlas-stat{background:var(--ink-2);border:1px solid var(--line);border-radius:12px;padding:14px 18px;min-width:150px;box-shadow:var(--shadow)}
+  .atlas-stat b{display:block;font-family:'Space Grotesk',sans-serif;font-size:28px;line-height:1.1;color:var(--pink)}
+  .atlas-stat span{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--grey);text-transform:uppercase;letter-spacing:.06em}
+
+  .atlas-notes{background:var(--ink-3);border-radius:12px;padding:14px 18px;font-size:14px;color:#3F3F46;margin:0 0 32px;max-width:860px}
+  .atlas-notes ul{margin:6px 0 0 18px}
+
+  .atlas-controls{padding:14px 0 12px;border-bottom:1px solid var(--line);margin-bottom:24px}
+  .atlas-search{width:100%;font:inherit;font-size:15px;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--ink-2);color:var(--paper)}
+  .atlas-search:focus{outline:3px solid var(--pink);outline-offset:1px}
+  .atlas-groups{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 8px}
+  .atlas-group-btn{font-family:'IBM Plex Mono',monospace;font-size:12.5px;border:1px solid var(--line);border-radius:20px;padding:6px 13px;background:var(--ink-2);color:#33333D;cursor:pointer}
+  .atlas-group-btn:hover{border-color:var(--pink);color:var(--pink)}
+  .atlas-group-btn[aria-pressed="true"]{background:var(--pink);border-color:var(--pink);color:#fff}
+  .atlas-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;font-size:13.5px;color:var(--grey)}
+  .atlas-row label{display:inline-flex;align-items:center;gap:8px;cursor:pointer;color:#33333D}
+
+  .atlas-cat{margin:0 0 30px}
+  .atlas-cat h2{font-family:'Space Grotesk',sans-serif;font-size:20px;margin:0 0 12px;display:flex;align-items:baseline;gap:10px}
+  .atlas-cat h2 small{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:500;color:var(--grey)}
+
+  .pcard{scroll-margin-top:80px;background:var(--ink-2);border:1px solid var(--line);border-radius:12px;margin:0 0 10px;box-shadow:var(--shadow)}
+  .pcard[open]{box-shadow:var(--shadow-hover);border-color:#D8D3CB}
+  .pcard summary{list-style:none;cursor:pointer;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+  .pcard summary::-webkit-details-marker{display:none}
+  .pcard summary::after{content:"+";font-family:'IBM Plex Mono',monospace;font-size:18px;color:var(--grey);flex:none}
+  .pcard[open] summary::after{content:"–"}
+  .ptitle{font-weight:700;font-size:16px}
+  .psub{font-size:13.5px;color:var(--grey);margin-top:2px}
+  .pbadge{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;color:var(--pink);border:1px solid var(--pink);border-radius:20px;padding:1px 9px;margin-left:8px;vertical-align:2px;white-space:nowrap}
+
+  .pbody{padding:4px 18px 20px;border-top:1px solid var(--line)}
+  .pblock{margin-top:16px}
+  .pblock h3{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--lime);margin:0 0 8px}
+  .pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px 22px;font-size:14.5px}
+  .pgrid dt{font-size:12px;color:var(--grey);font-weight:600}
+  .pgrid dd{margin:0 0 6px}
+  .pjourney{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px}
+  .pjourney span.step{background:var(--ink-3);border-radius:6px;padding:3px 9px}
+  .pjourney span.arrow{color:var(--grey)}
+  .ptext{font-size:14.5px;margin:0 0 6px}
+  .pbefore{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:14.5px}
+  .pbefore div{border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+  .pbefore b{display:block;font-size:12px;color:var(--grey);margin-bottom:2px}
+  .pnews{border-left:3px solid var(--pink);padding:8px 12px;background:#FBF6F4;border-radius:0 8px 8px 0;font-size:14.5px}
+  .pnews a{color:var(--lime);text-decoration:none;border-bottom:1px solid var(--lime)}
+  .pnote{font-size:12.5px;color:var(--grey);margin-top:6px}
+  .atlas-empty{padding:30px;text-align:center;color:var(--grey);border:1px dashed var(--line);border-radius:12px}
+
+  @media (max-width:640px){
+    .pbefore{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<nav aria-label="Main">
+  <div class="wrap nav-in">
+    <a class="logo" href="index.html"><span class="logo-badge">BM</span>Bhawna</a>
+    <a class="nav-btn primary" href="index.html#travel-tech">← Back to portfolio</a>
+  </div>
+</nav>
+
+<main id="main-content">
+<section style="padding-top:56px">
+  <div class="wrap">
+    <div class="sec-head">
+      <h1>Fintech Problem Atlas</h1>
+      <span class="sec-tag">// how financial products work, and where they break</span>
+    </div>
+    <p class="sec-intro">
+      A map of financial services, one product at a time: lenders, banks, investments, insurance,
+      payments, fintech infrastructure and the support businesses around them. For each product it
+      shows who the customer is, how the journey runs, what it is measured on, what goes wrong and
+      which rules apply. It then names two things worth building: the B2B product a company in that
+      space needs, and the manual job inside the company that a simple internal tool could automate.
+    </p>
+
+    <div class="atlas-stats" aria-live="polite">
+      <div class="atlas-stat"><b id="statRows">–</b><span>Products mapped</span></div>
+      <div class="atlas-stat"><b id="statGroups">–</b><span>Industry groups</span></div>
+      <div class="atlas-stat"><b id="statCats">–</b><span>Categories</span></div>
+      <div class="atlas-stat"><b id="statNews">–</b><span>Real cases in the news</span></div>
+    </div>
+
+    <div class="atlas-notes">
+      <strong>How to read this</strong>
+      <ul>
+        <li>Turnaround times (TAT) for the internal tools are estimates. They were not measured.</li>
+        <li>"In the news" items summarise the cited source as of 23 Dec 2026, and each links to it. Some are allegations or reports rather than findings; the summary says so where the source does.</li>
+        <li>Regulation names India's rules unless a row says otherwise.</li>
+      </ul>
+    </div>
+
+    <!-- In-depth, end-to-end solves are added here one at a time as each is finished.
+         Remove the hide-wip class once the first one is published. -->
+    <div class="hide-wip" id="solves">
+      <div class="cat-head"><h2>Solved end to end</h2></div>
+    </div>
+
+    <div class="atlas-controls">
+      <label for="atlasSearch" class="mono" style="font-size:12px;color:var(--grey);display:block;margin-bottom:6px">Search products, risks, regulation, systems or companies</label>
+      <input id="atlasSearch" class="atlas-search" type="search" placeholder="e.g. gold loan, NPA, UPI, KYC, reconciliation" autocomplete="off">
+      <div class="atlas-groups" id="atlasGroups" role="group" aria-label="Filter by industry group"></div>
+      <div class="atlas-row">
+        <label><input type="checkbox" id="atlasNewsOnly"> Only show products with a real case in the news</label>
+        <span id="atlasCount" aria-live="polite"></span>
+      </div>
+    </div>
+
+    <div id="atlasList"></div>
+    <noscript><p class="atlas-empty">This list needs JavaScript. The raw data is in <a href="projects/fintech-problem-atlas/financial_services_categories.json">financial_services_categories.json</a>.</p></noscript>
+
+    <p class="pnote" style="margin-top:28px">Data: <a href="projects/fintech-problem-atlas/financial_services_categories.json" style="color:var(--lime)">financial_services_categories.json</a> (one row per product).</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="colophon">
+      <span>© 2026 Bhawna Mangla</span>
+      <span>Gurugram, India · Open to Product Manager roles</span>
+      <span class="colophon-contact">
+        <a href="mailto:bhawna202019@gmail.com">bhawna202019@gmail.com</a>
+        <span>·</span>
+        <a href="tel:+919914956262">+91 9914956262</a>
+        <span>·</span>
+        <a href="https://www.linkedin.com/in/bhawnamangla" target="_blank" rel="noopener">LinkedIn</a>
+      </span>
+    </div>
+  </div>
+</footer>
+
+<script src="projects/fintech-problem-atlas/data.js"></script>
+<script>
+(function(){
+  var rows = window.FINTECH_ATLAS || [];
+  var list = document.getElementById('atlasList');
+  var search = document.getElementById('atlasSearch');
+  var newsOnly = document.getElementById('atlasNewsOnly');
+  var countEl = document.getElementById('atlasCount');
+  var groupsEl = document.getElementById('atlasGroups');
+  var NEWS = 'Real problem reported in news (checked 23 Dec 2026)';
+  var TAT = 'Benefit of internal tool (TAT is an estimate, not measured)';
+  var TOOL = 'Internal automation product (manual work → automated)';
+
+  if(!rows.length){ list.innerHTML = '<p class="atlas-empty">The data file did not load.</p>'; return; }
+
+  function v(r, k){ return (r[k] || '').trim(); }
+  function groupOf(r){ return v(r,'Category').split(':')[0].trim(); }
+  function hasNews(r){ return !!v(r,'Company name'); }
+  function slug(s){ return s.toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''); }
+  function el(tag, cls, text){ var e = document.createElement(tag); if(cls) e.className = cls; if(text != null) e.textContent = text; return e; }
+  function cap(s){ s = s.trim(); return s.charAt(0).toUpperCase() + s.slice(1); }
+  function safeUrl(u){ return /^https:\/\//i.test(u) ? u : null; }
+
+  // Each row gets a stable id from its category and sub category, so a card can be linked to.
+  var seen = {};
+  rows.forEach(function(r){
+    var id = 'p-' + slug(v(r,'Category') + ' ' + v(r,'Sub category'));
+    while(seen[id]) id += '-x';
+    seen[id] = true;
+    r._id = id;
+    r._group = groupOf(r);
+    r._hay = Object.keys(r).filter(function(k){ return k.charAt(0) !== '_'; }).map(function(k){ return r[k]; }).join(' ').toLowerCase();
+  });
+
+  var groups = [];
+  rows.forEach(function(r){ if(groups.indexOf(r._group) < 0) groups.push(r._group); });
+  var cats = [];
+  rows.forEach(function(r){ if(cats.indexOf(r.Category) < 0) cats.push(r.Category); });
+
+  document.getElementById('statRows').textContent = rows.length;
+  document.getElementById('statGroups').textContent = groups.length;
+  document.getElementById('statCats').textContent = cats.length;
+  document.getElementById('statNews').textContent = rows.filter(hasNews).length;
+
+  var activeGroup = 'All';
+  ['All'].concat(groups).forEach(function(g){
+    var b = el('button', 'atlas-group-btn', g);
+    b.type = 'button';
+    b.setAttribute('aria-pressed', g === activeGroup ? 'true' : 'false');
+    b.addEventListener('click', function(){
+      activeGroup = g;
+      Array.prototype.forEach.call(groupsEl.children, function(c){ c.setAttribute('aria-pressed', c === b ? 'true' : 'false'); });
+      render();
+    });
+    groupsEl.appendChild(b);
+  });
+
+  function dl(pairs){
+    var d = el('dl', 'pgrid');
+    pairs.forEach(function(p){
+      if(!p[1]) return;
+      var wrap = el('div');
+      wrap.appendChild(el('dt', null, p[0]));
+      wrap.appendChild(el('dd', null, p[1]));
+      d.appendChild(wrap);
+    });
+    return d;
+  }
+  function block(title){ var b = el('div','pblock'); b.appendChild(el('h3', null, title)); return b; }
+
+  function card(r){
+    var d = el('details', 'pcard');
+    d.id = r._id;
+    var s = el('summary');
+    var left = el('div');
+    var t = el('div', 'ptitle', v(r,'Sub category'));
+    if(hasNews(r)) t.appendChild(el('span', 'pbadge', 'in the news'));
+    left.appendChild(t);
+    left.appendChild(el('div', 'psub', v(r,'Customer') + ' · ' + v(r,'Business model')));
+    s.appendChild(left);
+    d.appendChild(s);
+
+    // Build the body only when the card is first opened.
+    d.addEventListener('toggle', function(){
+      if(!d.open || d._built) return;
+      d._built = true;
+      var body = el('div', 'pbody');
+
+      var how = block('How it works');
+      var j = el('div', 'pjourney');
+      v(r,'User journey').split('→').forEach(function(step, i){
+        if(i) j.appendChild(el('span', 'arrow', '→'));
+        j.appendChild(el('span', 'step', step.trim()));
+      });
+      how.appendChild(j);
+      how.appendChild(dl([
+        ['Customer', v(r,'Customer')], ['Business model', v(r,'Business model')], ['Revenue', v(r,'Revenue')],
+        ['Measured on', v(r,'Metrics')], ['What goes wrong', v(r,'Risks')], ['Regulation', v(r,'Regulation')],
+        ['Systems behind it', v(r,'Systems')]
+      ]));
+      how.lastChild.style.marginTop = '12px';
+      body.appendChild(how);
+
+      var b2b = block('B2B product a company here needs');
+      b2b.appendChild(el('p', 'ptext', v(r,'B2B product needed by company')));
+      b2b.appendChild(dl([['Where it helps', v(r,'Stage where it helps')], ['Example', v(r,'Real-life example')]]));
+      body.appendChild(b2b);
+
+      var tool = v(r, TOOL);
+      if(tool){
+        var tb = block('Internal tool: manual work → automated');
+        var parts = tool.split('→');
+        var ba = el('div', 'pbefore');
+        var before = el('div'); before.appendChild(el('b', null, 'Today, by hand')); before.appendChild(document.createTextNode(cap(parts[0])));
+        var after = el('div'); after.appendChild(el('b', null, 'With the tool')); after.appendChild(document.createTextNode(cap(parts.slice(1).join('→'))));
+        ba.appendChild(before); ba.appendChild(after);
+        tb.appendChild(ba);
+        var benefit = v(r, TAT);
+        if(benefit){
+          var p = el('p', 'ptext', benefit); p.style.marginTop = '10px';
+          tb.appendChild(p);
+          tb.appendChild(el('p', 'pnote', 'TAT is an estimate, not measured.'));
+        }
+        body.appendChild(tb);
+      }
+
+      var news = v(r, NEWS);
+      if(news){
+        var nb = block('In the news');
+        var box = el('div', 'pnews');
+        if(hasNews(r)) { var c = el('strong', null, v(r,'Company name') + ': '); box.appendChild(c); }
+        box.appendChild(document.createTextNode(news));
+        var url = safeUrl(v(r,'Source link'));
+        if(url){
+          box.appendChild(document.createTextNode(' '));
+          var a = el('a', null, 'Source: ' + (v(r,'Source') || 'link') + ' →');
+          a.href = url; a.target = '_blank'; a.rel = 'noopener';
+          box.appendChild(a);
+        }
+        nb.appendChild(box);
+        body.appendChild(nb);
+      }
+      d.appendChild(body);
+    });
+    return d;
+  }
+
+  // Cards are created once, then shown or hidden by the filters.
+  var catSections = cats.map(function(cat){
+    var sec = el('div', 'atlas-cat');
+    var h = el('h2', null, cat);
+    var small = el('small');
+    h.appendChild(small);
+    sec.appendChild(h);
+    var items = rows.filter(function(r){ return r.Category === cat; }).map(function(r){
+      var c = card(r); sec.appendChild(c); return { row: r, node: c };
+    });
+    list.appendChild(sec);
+    return { node: sec, count: small, items: items };
+  });
+  var empty = el('p', 'atlas-empty', 'No product matches. Try a shorter search or another group.');
+  list.appendChild(empty);
+
+  function render(){
+    var q = search.value.trim().toLowerCase();
+    var terms = q ? q.split(/\s+/) : [];
+    var shown = 0;
+    catSections.forEach(function(cs){
+      var n = 0;
+      cs.items.forEach(function(it){
+        var r = it.row;
+        var ok = (activeGroup === 'All' || r._group === activeGroup) &&
+                 (!newsOnly.checked || hasNews(r)) &&
+                 terms.every(function(t){ return r._hay.indexOf(t) >= 0; });
+        it.node.hidden = !ok;
+        if(ok) n++;
+      });
+      cs.node.hidden = n === 0;
+      cs.count.textContent = n + (n === 1 ? ' product' : ' products');
+      shown += n;
+    });
+    empty.hidden = shown > 0;
+    countEl.textContent = 'Showing ' + shown + ' of ' + rows.length;
+  }
+
+  var timer;
+  search.addEventListener('input', function(){ clearTimeout(timer); timer = setTimeout(render, 120); });
+  newsOnly.addEventListener('change', render);
+  render();
+
+  // Open a card when the page is loaded with its #p-... id.
+  function openFromHash(){
+    var id = decodeURIComponent(location.hash.slice(1));
+    if(id.indexOf('p-') !== 0) return;
+    var d = document.getElementById(id);
+    if(!d) return;
+    if(d.hidden){ activeGroup = 'All'; search.value = ''; newsOnly.checked = false;
+      Array.prototype.forEach.call(groupsEl.children, function(c){ c.setAttribute('aria-pressed', c.textContent === 'All' ? 'true' : 'false'); });
+      render(); }
+    d.open = true;
+    d.scrollIntoView({ block: 'start' });
+  }
+  window.addEventListener('hashchange', openFromHash);
+  openFromHash();
+})();
+</script>
+</body>
+</html>
