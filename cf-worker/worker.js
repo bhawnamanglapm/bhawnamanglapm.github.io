@@ -30,7 +30,6 @@ EXPERIENCE
 SELF-DRIVEN CASE STUDIES / PROJECTS (self-directed portfolio work, not client work; her lending and Account Aggregator knowledge comes from projects, not from a job)
 - LedgerLens — a bank statement analyzer that produces a credit-risk score with reasons; 109 automated tests; a proof of concept, not calibrated on real loan outcomes.
 - Merchant Payment Operations & Dispute Hub — a simulated end-to-end Product Owner project for card disputes: PRD, 47-item backlog, business case, launch plan, SQL lab.
-- Merchant Cash-Flow Lending — a prototype on synthetic data for UPI/QR-settlement-based loan eligibility for small merchants.
 - NSDL KYC API testing practice — a mock KYC server with 9 test scenarios.
 - Flight Booking Product Teardown (MakeMyTrip) — a funnel and requirements teardown with three personas, a journey/funnel map, RICE/MoSCoW-scored recommendations, and HEART success metrics tied to OKRs.
 - AI Trip Planner PRD ("Wayfare AI") — a full product requirements document: goals/non-goals, prioritized requirements, user stories, phased launch plan, and success metrics.
