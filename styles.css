@@ -458,7 +458,9 @@
   .src-a{color:var(--lime);text-decoration:none;border-bottom:1px solid var(--lime)}
 
   .ptable2-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;margin-bottom:20px;box-shadow:var(--shadow)}
-  table.ptable2{width:100%;border-collapse:collapse;min-width:820px}
+  table.ptable2{width:100%;border-collapse:collapse}
+  /* Only very wide tables scroll sideways; the rest wrap to fit. */
+  table.ptable2:has(th:nth-child(5)){min-width:820px}
   table.ptable2 th,table.ptable2 td{padding:12px 14px;text-align:left;font-size:13.5px;border-bottom:1px solid var(--line);vertical-align:top}
   table.ptable2 th{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--lime);background:var(--ink-3)}
   table.ptable2 td{color:#33333D}
@@ -650,6 +652,7 @@
     /* Stacked cards instead of a horizontally-scrolling table */
     .ptable2-wrap{overflow-x:visible;border:none;box-shadow:none;border-radius:0}
     table.ptable2{min-width:0;width:100%;border-collapse:separate;border-spacing:0 12px}
+    table.ptable2:has(th:nth-child(5)){min-width:0}
     table.ptable2 thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
     table.ptable2 tbody tr{
       display:block;border:1px solid var(--line);border-radius:14px;
