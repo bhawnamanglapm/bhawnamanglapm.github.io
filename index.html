@@ -603,12 +603,106 @@
       <span class="sec-tag">// fintech products I designed, built and tested</span>
     </div>
     <p class="sec-intro">
-      Three self-directed fintech projects: scoring credit risk from bank statements, managing
-      card disputes, and testing a KYC API. Each one covers why the problem matters, what I
+      Four self-directed fintech projects: finding fintech problems worth solving, scoring credit
+      risk from bank statements, managing card disputes, and testing a KYC API. Each one covers why the problem matters, what I
       built, what I left out, and what is still unproven.
     </p>
 
-    <!-- Pinned first: LLM-guardrailed credit-risk engine -->
+    <!-- Pinned first: live fintech product -->
+    <div class="jtrack" style="margin-bottom:32px;overflow:hidden">
+    <div class="jcat-group" style="margin-bottom:0">
+      <div class="jcat-head">
+        <span class="jnum done" aria-hidden="true"></span>
+        <h3 class="jcat-title">Fintech Problem Radar: Fintech Problems Turned Into Product Ideas</h3>
+      </div>
+      <article class="jcard" data-case="fintech-problem-radar" data-updated="2026-12-25">
+        <button class="jhead" type="button">
+          <div class="jhead-left">
+            <div class="jcard-illus" style="background:linear-gradient(135deg,#2563EB,#1E1B4B)">📡</div>
+            <div>
+              <div class="jtitle">Fintech Problem Radar: Fintech Problems Turned Into Product Ideas</div>
+              <div class="jmeta">Online since 24 Dec 2026 · before beta · 600+ automated tests</div>
+              <div class="jtools"><b>Tools:</b> FastAPI, React with TypeScript, MongoDB Atlas, Claude API with web search, Render, GitHub Actions, Resend</div>
+            </div>
+          </div>
+          <span class="jtoggle">view case study →</span>
+        </button>
+      <div class="jbody">
+        <div class="cs-facts">
+          <span class="chip">Finds recent fintech problems in India, the US, the UK, the EU and Singapore, each with its source and a product idea</span>
+          <span class="chip">26 findings on the live board on 25 Dec 2026, open to everyone</span>
+          <span class="chip">Weak findings, and fraud, breach, insolvency or misconduct claims about a named company, wait for an editor</span>
+          <span class="chip">Link rules for 15 regulators and official bodies checked before linking to them</span>
+          <span class="chip">Not proven yet: the paid AI sweep has not completed a run, and beta readers have not been invited</span>
+        </div>
+        <p class="cs-tools" style="font-size:12.5px;color:var(--grey);margin:0 0 14px"><strong style="color:var(--paper)">Tools used:</strong> Python with FastAPI, React with TypeScript, MongoDB Atlas, the Claude API with web search, Render (hosting), GitHub Actions (schedules and tests), Resend (email). Product owner; built with AI (Claude Code).</p>
+
+        <div class="cs-narrative">
+          <h4>Why This Project</h4>
+          <p>
+            Fintech problems show up in many places at once: outage reports, customer complaints, regulator
+            notices and industry news. Each regulator has its own feed, and a feed doesn't suggest what to
+            build. The radar puts recent problems on one board. Each one says what happened, who is
+            affected, who might pay for a fix, and what to build first.
+          </p>
+
+          <h4>How It Works</h4>
+          <div class="ptable2-wrap"><table class="ptable2" style="min-width:0">
+            <thead><tr><th>Step</th><th>What happens</th></tr></thead>
+            <tbody>
+              <tr><td data-label="Step"><strong>1. Find</strong></td><td data-label="What happens">One search per category (customer pain, regulation, outages, industry) across five markets. If one category fails, the others still save</td></tr>
+              <tr><td data-label="Step"><strong>2. Check the page</strong></td><td data-label="What happens">Code opens the source link and rejects stories older than 14 days. Repeats of the same story are merged</td></tr>
+              <tr><td data-label="Step"><strong>3. Check the claims</strong></td><td data-label="What happens">A second AI call compares the finding with the source page. If a check can't run, the finding stays unpublished</td></tr>
+              <tr><td data-label="Step"><strong>4. Review</strong></td><td data-label="What happens">An editor approves, edits, rejects or withdraws, and each change is recorded</td></tr>
+              <tr><td data-label="Step"><strong>5. Use</strong></td><td data-label="What happens">Readers filter the board, get one email a day, and can export a starting PRD made only from the saved facts</td></tr>
+            </tbody>
+          </table></div>
+          <p>
+            <strong>How it runs today:</strong> I haven't bought AI credits yet, so steps 1 and 3 are built but not
+            proven on real findings. For now, a scheduled Claude task does the research, compares each finding
+            with its source and suggests which are safe to approve. I make the final decision.
+          </p>
+
+          <h4>Key Decisions and Tradeoffs</h4>
+          <ul>
+            <li><strong>Hold sensitive claims for a person.</strong> This is slower, but a wrong fraud or breach claim could harm a real company.</li>
+            <li><strong>Follow each regulator's linking terms.</strong> RBI, NPCI and MAS ask for permission before anyone links to their inner pages. Until they agree, those findings link to a news report and are labelled "reported", not "official".</li>
+            <li><strong>Keep the board open while it's free.</strong> Readers see the value before they sign up. The cost is that there is nothing to sell yet.</li>
+            <li><strong>Charge only after people come back.</strong> The payment code is built but switched off. My Travel Problem Radar started charging before sign-ups showed demand; this one waits for readers to return first.</li>
+            <li><strong>Correct mistakes in public.</strong> Readers can report an error, and each correction is listed with its date.</li>
+          </ul>
+
+          <h4>Cost</h4>
+          <div class="ptable2-wrap"><table class="ptable2" style="min-width:0">
+            <thead><tr><th>Item</th><th>Per month</th></tr></thead>
+            <tbody>
+              <tr><td data-label="Item">Hosting now</td><td data-label="Per month">Free plans, so the site can take about a minute to wake</td></tr>
+              <tr><td data-label="Item">Always-on hosting</td><td data-label="Per month">$7</td></tr>
+              <tr><td data-label="Item">Web searches, one sweep a day</td><td data-label="Per month">Up to about $6</td></tr>
+              <tr><td data-label="Item">AI tokens</td><td data-label="Per month">Not measured yet; the app's default AI spending limit is $30</td></tr>
+            </tbody>
+          </table></div>
+
+          <h4>What's Done and What Isn't</h4>
+          <ul>
+            <li><strong>Done:</strong> 160 of 178 planned subtasks, 52 requirements traced to tests, and 600+ backend tests plus three browser journeys on every pull request.</li>
+            <li><strong>AI accuracy is not measured.</strong> The target is that 95% of 50 hand-labelled findings match their source. The scoring script is ready; the labelling isn't done.</li>
+            <li><strong>User demand is not tested.</strong> All seven discovery assumptions are still marked untested. The interview plan is written for the beta.</li>
+            <li><strong>Next:</strong> run the first paid sweep under a spending limit, label the 50 findings, then invite beta readers.</li>
+          </ul>
+        </div>
+
+        <div class="jlinks">
+          <span><span class="k">Live board</span><a href="https://fintech-problem-radar.onrender.com/live" target="_blank" rel="noopener" style="color:var(--lime);text-decoration:none;border-bottom:1px solid var(--lime)">open to everyone (may take a minute to load) →</a></span>
+          <span><span class="k">PM documents</span><a href="https://github.com/bhawnamanglapm/fintech-problem-radar/blob/main/pm/README.md" target="_blank" rel="noopener" style="color:var(--lime);text-decoration:none;border-bottom:1px solid var(--lime)">discovery, PRD, KPIs, launch plan and tests →</a></span>
+          <span><span class="k">Code</span><a href="https://github.com/bhawnamanglapm/fintech-problem-radar" target="_blank" rel="noopener" style="color:var(--lime);text-decoration:none;border-bottom:1px solid var(--lime)">GitHub repo →</a></span>
+        </div>
+      </div>
+      </article>
+    </div>
+    </div>
+
+    <!-- Pinned second: LLM-guardrailed credit-risk engine -->
     <div class="jtrack" style="margin-bottom:32px;overflow:hidden">
     <div class="jcat-group" style="margin-bottom:0">
       <div class="jcat-head">
@@ -747,7 +841,7 @@
     </div>
     </div>
 
-    <!-- Pinned second: full Product Owner lifecycle simulation -->
+    <!-- Pinned third: full Product Owner lifecycle simulation -->
     <div class="jtrack" style="margin-bottom:32px;overflow:hidden">
     <div class="jcat-group" style="margin-bottom:0">
       <div class="jcat-head">
