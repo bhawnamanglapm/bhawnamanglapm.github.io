@@ -39,6 +39,7 @@ EXPERIENCE
 - Domain Support Specialist, Ericsson (Noida), Jan 2021 – Apr 2022 — Telecom. Automated restoration, health-check, and backup processes (Python/Shell on Linux), cutting downtime from hours to minutes for 1,000+ users and improving network reliability by 15%.
 
 SELF-DRIVEN CASE STUDIES / PROJECTS (self-directed portfolio work, not client work; her lending and Account Aggregator knowledge comes from projects, not from a job)
+- Fintech Problem Radar — a web product, online since 24 December 2026, that collects recent, sourced fintech problems in India, the US, the UK, the EU and Singapore and adds a product idea to each; Bhawna approves findings herself. It is before beta: the paid AI sweep has not completed a run and its accuracy is not measured. Built with Claude Code.
 - LedgerLens — a bank statement analyzer that produces a credit-risk score with reasons; 109 automated tests; a proof of concept, not calibrated on real loan outcomes.
 - Merchant Payment Operations & Dispute Hub — a simulated end-to-end Product Owner project for card disputes: PRD, 47-item backlog, business case, launch plan, SQL lab.
 - NSDL KYC API testing practice — a mock KYC server with 9 test scenarios.
