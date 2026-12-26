@@ -565,6 +565,127 @@ Body: { "resolved": true }</div>
 <div class="jcat-group">
       <div class="jcat-head">
         <span class="jnum done" aria-hidden="true"></span>
+        <h3 class="jcat-title">Franchise-in-a-Box OS — WhatsApp Sales Agent with Human Takeover</h3>
+      </div>
+      <article class="jcard" data-case="franchise-whatsapp-agent" data-updated="2026-12-26">
+        <button class="jhead" type="button">
+          <div class="jhead-left">
+            <div class="jcard-illus" style="background:linear-gradient(135deg,#22C55E,#15803D)">💬</div>
+            <div>
+              <div class="jtitle">Franchise-in-a-Box OS — WhatsApp Sales Agent with Human Takeover</div>
+              <div class="jmeta">Working prototype · try the live demo</div>
+              <div class="jtools"><b>Tools:</b> Claude, Claude Code, React, TypeScript, Vercel, Excel</div>
+            </div>
+          </div>
+          <span class="jtoggle">view case study →</span>
+        </button>
+      <div class="jbody">
+        <p class="cs-repo" style="margin:0 0 14px"><a href="https://github.com/bhawnamanglapm/Franchise-in-a-Box-OS" target="_blank" rel="noopener" style="color:var(--lime);text-decoration:none;border-bottom:1px solid var(--lime)">View the files on GitHub →</a></p>
+        <div class="cs-facts">
+          <span class="chip">8 measurable triggers for handing a chat to a person</span>
+          <span class="chip">7-state takeover flow, 52 unit tests</span>
+          <span class="chip">Take-home assignment, not client work</span>
+          <span class="chip">WhatsApp and AI replies are simulated</span>
+        </div>
+        <div class="cs-narrative">
+          <h4>The Problem</h4>
+          <p>This was a take-home for an AI product manager role. The brief described a five-module platform for franchise brands, with no priority order and "human-in-the-loop takeover" as a single undefined line. I judged every choice by one question: does it get more qualified franchisees to a signed agreement, faster and cheaper?</p>
+          <h4>My Role</h4>
+          <p>Product owner. I framed the problem, set the scope, wrote the specs with Claude, and reviewed and tested the build. Claude Code wrote the prototype code.</p>
+          <h4>What I Built</h4>
+          <p>A consultant's inbox for an AI WhatsApp agent. The agent answers prospects from approved facts only. When a message needs a person, the chat is flagged with the rule that fired. A consultant claims it, replies, and hands it back with a reason.</p>
+        </div>
+        <a href="https://fiab-r2b-whatsapp-agent-panel.vercel.app" target="_blank" rel="noopener" style="display:block;margin:20px 0 4px">
+          <img src="projects/franchise-whatsapp-agent/screenshots/flagged-chat.png" alt="Sales agent inbox: a Hinglish chat with a prospect is flagged as needing a human, with the reasons for the flag, a lead summary and a Claim button" loading="lazy" style="width:100%;border-radius:12px;border:1px solid var(--line);box-shadow:var(--shadow)">
+        </a>
+        <p style="font-size:12.5px;color:var(--grey);margin:8px 0 16px">To try it: open the demo, pick Ankit Verma, click "Hot lead (Hinglish)" under Simulate, then Claim.</p>
+        <div class="cs-narrative">
+          <h4>Key Decisions and Trade-offs</h4>
+          <div class="ptable2-wrap"><table class="ptable2">
+            <thead><tr><th>Decision</th><th>Why, and what it cost</th></tr></thead>
+            <tbody>
+              <tr><td data-label="Decision"><strong>Build the lead-to-close path first</strong></td><td data-label="Why, and what it cost">It is the revenue path and the other modules feed it. Brand onboarding and collateral design had to wait.</td></tr>
+              <tr><td data-label="Decision"><strong>Hand over on 8 measurable triggers</strong></td><td data-label="Why, and what it cost">"Escalate when needed" cannot be tested; rules with thresholds can. Rules can miss cases a model might catch, so low confidence is one of the triggers.</td></tr>
+              <tr><td data-label="Decision"><strong>Quote only figures from the financial model</strong></td><td data-label="Why, and what it cost">A sales agent inventing returns is the biggest trust risk. Fewer questions get an automatic answer.</td></tr>
+              <tr><td data-label="Decision"><strong>Show an audited autonomy rate</strong></td><td data-label="Why, and what it cost">The brief claimed "76% AI" with no definition. My estimate ranges from 68% to 87% depending on what is counted, so it has to be measured.</td></tr>
+            </tbody>
+          </table></div>
+          <h4>What Is and Isn't Proven</h4>
+          <ul>
+            <li><strong>Tested:</strong> the takeover flow, trigger rules and timers, with 52 unit tests and a 9-step browser test.</li>
+            <li><strong>Simulated:</strong> WhatsApp and the AI's replies. Nothing is sent, and no language model is connected.</li>
+            <li><strong>Not done:</strong> user research, a pilot, and the 40-conversation test that should settle the model choice.</li>
+            <li><strong>Estimated:</strong> the financial model uses third-party listings and labelled assumptions. In its base case, an outlet pays back in month 29.</li>
+          </ul>
+        </div>
+
+        <div class="jlinks">
+          <span><span class="k">Demo</span><a href="https://fiab-r2b-whatsapp-agent-panel.vercel.app" target="_blank" rel="noopener" style="color:var(--lime);text-decoration:none;border-bottom:1px solid var(--lime)">live prototype →</a></span>
+          <span><span class="k">Decisions</span><a href="https://github.com/bhawnamanglapm/Franchise-in-a-Box-OS/blob/main/docs/assumptions-and-decisions.md" target="_blank" rel="noopener" style="color:var(--lime);text-decoration:none;border-bottom:1px solid var(--lime)">decision log →</a></span>
+        </div>
+      </div>
+      </article>
+    </div>
+<div class="jcat-group">
+      <div class="jcat-head">
+        <span class="jnum done" aria-hidden="true"></span>
+        <h3 class="jcat-title">Lead Inbox Assistant — No-Code AI Lead Triage</h3>
+      </div>
+      <article class="jcard" data-case="lead-inbox-assistant" data-updated="2026-12-26">
+        <button class="jhead" type="button">
+          <div class="jhead-left">
+            <div class="jcard-illus" style="background:linear-gradient(135deg,#F97316,#C2410C)">📨</div>
+            <div>
+              <div class="jtitle">Lead Inbox Assistant — No-Code AI Lead Triage</div>
+              <div class="jmeta">Built and published in Zapier · tested on sample leads</div>
+              <div class="jtools"><b>Tools:</b> Zapier, AI by Zapier, Google Sheets, Email by Zapier</div>
+            </div>
+          </div>
+          <span class="jtoggle">view case study →</span>
+        </button>
+      <div class="jbody">
+        <p class="cs-repo" style="margin:0 0 14px"><a href="https://github.com/bhawnamanglapm/lead-inbox-assistant-zapier" target="_blank" rel="noopener" style="color:var(--lime);text-decoration:none;border-bottom:1px solid var(--lime)">View the files on GitHub →</a></p>
+        <div class="cs-facts">
+          <span class="chip">4-step workflow, no code</span>
+          <span class="chip">Scores leads Hot, Warm or Cold</span>
+          <span class="chip">Tested on two fictional leads</span>
+          <span class="chip">Self-directed, not client work</span>
+        </div>
+        <div class="cs-narrative">
+          <h4>The Problem</h4>
+          <p>Small businesses get enquiries from forms, ads and messages. The owner has to read each one, guess who is serious, and remember to reply to them first. Good leads go cold in the meantime.</p>
+          <h4>What I Built</h4>
+          <p>A Zapier workflow that reads each new lead, writes a short summary, scores it Hot, Warm or Cold, saves the result beside the lead, and emails the owner.</p>
+          <div class="ptable2-wrap"><table class="ptable2">
+            <thead><tr><th>Step</th><th>What happens</th></tr></thead>
+            <tbody>
+              <tr><td data-label="Step"><strong>1. Trigger</strong></td><td data-label="What happens">A new row lands in the Leads sheet</td></tr>
+              <tr><td data-label="Step"><strong>2. AI</strong></td><td data-label="What happens">Reads the name, company and message, and returns a summary and a score</td></tr>
+              <tr><td data-label="Step"><strong>3. Save</strong></td><td data-label="What happens">Writes both back to the same row</td></tr>
+              <tr><td data-label="Step"><strong>4. Notify</strong></td><td data-label="What happens">Emails the owner, with the score in the subject line</td></tr>
+            </tbody>
+          </table></div>
+          <h4>Key Decisions</h4>
+          <ul>
+            <li><strong>A Google Sheet as the inbox.</strong> Forms, ads and websites can all add a row, so the AI step stays the same when the source changes.</li>
+            <li><strong>Two named AI fields, not one block of text.</strong> Summary and score each get a column, so later steps can filter on the score.</li>
+            <li><strong>Built-in apps only.</strong> No extra accounts or API keys to set up. The trade-off is depending on a Zapier plan that includes multi-step workflows.</li>
+          </ul>
+          <h4>Result and Limits</h4>
+          <p>Both test leads scored as expected, one Hot and one Cold. The second was added after publishing and was filled in after about two minutes with no manual step. Two fictional leads show that the workflow runs, not that the scoring is accurate.</p>
+          <p><strong>Still to test:</strong> a Warm lead, an empty message, Hindi or Hinglish messages, and several leads arriving at once.</p>
+        </div>
+
+        <div class="jlinks">
+          <span><span class="k">Guide</span><a href="https://github.com/bhawnamanglapm/lead-inbox-assistant-zapier/blob/main/docs/setup-guide.md" target="_blank" rel="noopener" style="color:var(--lime);text-decoration:none;border-bottom:1px solid var(--lime)">setup guide →</a></span>
+          <span><span class="k">Tests</span><a href="https://github.com/bhawnamanglapm/lead-inbox-assistant-zapier/blob/main/docs/test-results.md" target="_blank" rel="noopener" style="color:var(--lime);text-decoration:none;border-bottom:1px solid var(--lime)">test results →</a></span>
+        </div>
+      </div>
+      </article>
+    </div>
+<div class="jcat-group">
+      <div class="jcat-head">
+        <span class="jnum done" aria-hidden="true"></span>
         <h3 class="jcat-title">AI Trip Planner — PRD</h3>
       </div>
       <article class="jcard" data-case="ai-trip-planner-prd" data-updated="2026-07-30">

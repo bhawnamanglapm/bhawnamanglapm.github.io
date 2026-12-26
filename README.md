@@ -58,6 +58,8 @@ Case studies that have files behind them (documents, datasets, prototypes) each 
 | [partner-ops-sql-api-practice](https://github.com/bhawnamanglapm/partner-ops-sql-api-practice) | Partner Ops SQL and API practice |
 | [fintech-api-landscape](https://github.com/bhawnamanglapm/fintech-api-landscape) | Fintech API landscape reference |
 | [fintech-problem-radar](https://github.com/bhawnamanglapm/fintech-problem-radar) | Fintech Problem Radar (card on the homepage; online, before beta, AI accuracy not yet measured) |
+| [Franchise-in-a-Box-OS](https://github.com/bhawnamanglapm/Franchise-in-a-Box-OS) | WhatsApp sales agent with human takeover (take-home; WhatsApp and AI replies simulated) |
+| [lead-inbox-assistant-zapier](https://github.com/bhawnamanglapm/lead-inbox-assistant-zapier) | Lead Inbox Assistant (Zapier; tested on two fictional leads) |
 | [travel-problem-radar-case-study](https://github.com/bhawnamanglapm/travel-problem-radar-case-study) | Travel Problem Radar (prototype; live page refreshed every 5 hours, AI findings not yet scored) |
 
 Weft and Career Copilot already had their own repos ([Weft](https://github.com/bhawnamanglapm/Weft), [Career_Copilot](https://github.com/bhawnamanglapm/Career_Copilot)).

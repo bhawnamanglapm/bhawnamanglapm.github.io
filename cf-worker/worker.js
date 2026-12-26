@@ -49,6 +49,8 @@ SELF-DRIVEN CASE STUDIES / PROJECTS (self-directed portfolio work, not client wo
 - Flight Delay Prediction Dashboard — an interactive dashboard over a modeled dataset of 8,000 flights, surfacing delay patterns by route, airline, season, and time of day.
 - Weft — a self-built AI workflow-to-automation copilot.
 - Career Copilot — an 18-agent AI job-application system she built herself.
+- Franchise-in-a-Box OS — a take-home assignment for an AI PM role: a live prototype inbox where an AI WhatsApp sales agent hands chats to a person on 8 measurable triggers. WhatsApp and the AI replies are simulated; Claude Code wrote the code.
+- Lead Inbox Assistant — a 4-step Zapier workflow that summarises and scores new sales leads; tested on two fictional leads only.
 
 SKILLS
 Product Strategy, Roadmapping, Product Life Cycle Management, PRD & Requirements Writing, Cross-Functional Prioritization, Stakeholder Management, Partner & Vendor Onboarding, Agile/Scrum, Sprint Planning, SQL, Power BI, Salesforce CRM, Data-Informed Decisions, API & System Integration, Agentic AI / Claude Code, JIRA, Azure DevOps, Figma.

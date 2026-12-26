@@ -74,7 +74,7 @@ const HAS_REPO = [
   "career-copilot-ai-agents", "ai-ops-copilot", "ai-verification-research", "verification-gap-platform",
   "verification-gap-product-pass", "merchant-dispute-hub", "flight-delay-prediction-dashboard", "airline-operations-dashboard",
   "sql-saas-analytics-basic", "sql-saas-analytics-advanced", "amplitude-strideway-basic", "amplitude-strideway-advanced",
-  "partner-ops-practice", "fintech-api-landscape",
+  "partner-ops-practice", "fintech-api-landscape", "franchise-whatsapp-agent", "lead-inbox-assistant",
 ];
 const more = stripComments(readFileSync("travel-tech-more.html", "utf8"));
 const cards = new Map([...more.matchAll(/<article\b[^>]*data-case="([^"]+)"[\s\S]*?<\/article>/g)].map((m) => [m[1], m[0]]));
