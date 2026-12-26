@@ -328,6 +328,19 @@
         </div>
         <p class="cs-tools" style="font-size:12.5px;color:var(--grey);margin:0 0 14px"><strong style="color:var(--paper)">Tools used:</strong> SQL Server 2022 Express (T-SQL), VS Code with the SQL Server (mssql) extension, Postman (collection + a self-hosted mock server).</p>
 
+        <a href="projects/partner-ops-practice/screenshots/payouts-after-expiry.png" target="_blank" rel="noopener" style="display:block;margin:20px 0 4px">
+          <img src="projects/partner-ops-practice/screenshots/payouts-after-expiry.png" width="1400" height="940" alt="SQL query joining payouts, partners and agreements, returning four payouts to Bluepeak Finserv and Ganges Retail Finance dated after their agreements expired" loading="lazy" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--line);box-shadow:var(--shadow)">
+        </a>
+        <p style="font-size:12.5px;color:var(--grey);margin:8px 0 16px">Four payouts made after the agreement had expired. Run on the SQLite copy of the practice database, so payout IDs differ from the SQL Server ones below. Click to enlarge.</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;align-items:start">
+          <div>
+            <a href="projects/partner-ops-practice/screenshots/duplicate-payouts.png" target="_blank" rel="noopener" style="display:block">
+              <img src="projects/partner-ops-practice/screenshots/duplicate-payouts.png" width="1400" height="777" alt="SQL query grouping payouts by partner, amount and date, returning three pairs that appear twice" loading="lazy" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--line);box-shadow:var(--shadow)">
+            </a>
+            <p style="font-size:12.5px;color:var(--grey);margin:8px 0 16px">Three duplicate payouts found with one GROUP BY query. Click to enlarge.</p>
+          </div>
+        </div>
+
         <div class="cs-narrative">
           <h4>Why This Project</h4>
           <p>
@@ -1200,6 +1213,25 @@ Body: { "resolved": true }</div>
           <span class="chip">Privacy-by-structure architecture</span>
         </div>
         <p class="cs-tools" style="font-size:12.5px;color:var(--grey);margin:0 0 14px"><strong style="color:var(--paper)">Tools used:</strong> Vite, React, TypeScript, <code>@crxjs/vite-plugin</code>, Chrome Extension APIs (content script + service worker + side panel).</p>
+
+        <a href="projects/weft/screenshots/workflow-map.png" target="_blank" rel="noopener" style="display:block;margin:20px 0 4px">
+          <img src="projects/weft/screenshots/workflow-map.png" width="1935" height="230" alt="Part of a Weft workflow map: Verify PAN, Return to CRM, Save KYC status and Request missing documents, each showing how many of three recordings included it" loading="lazy" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--line);box-shadow:var(--shadow)">
+        </a>
+        <p style="font-size:12.5px;color:var(--grey);margin:8px 0 16px">Part of a map built from 3 recordings of a made-up partner onboarding task. Pink steps are the ones worth automating. Click to enlarge.</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;align-items:start">
+          <div>
+            <a href="projects/weft/screenshots/review-before-saving.png" target="_blank" rel="noopener" style="display:block">
+              <img src="projects/weft/screenshots/review-before-saving.png" width="840" height="1532" alt="Weft review screen: six recorded steps, each with an editable label and a Redact button, and buttons to discard or save the session" loading="lazy" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--line);box-shadow:var(--shadow)">
+            </a>
+            <p style="font-size:12.5px;color:var(--grey);margin:8px 0 16px">Before anything is saved, the person can edit, redact or discard each step. Click to enlarge.</p>
+          </div>
+          <div>
+            <a href="projects/weft/screenshots/automation-brief.png" target="_blank" rel="noopener" style="display:block">
+              <img src="projects/weft/screenshots/automation-brief.png" width="976" height="1152" alt="Automation brief for the Verify PAN step: problem, trigger, inputs, outputs, recommended approach and effort estimate" loading="lazy" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--line);box-shadow:var(--shadow)">
+            </a>
+            <p style="font-size:12.5px;color:var(--grey);margin:8px 0 16px">The automation brief for one step. The saving is near zero because this was a short sample task. Click to enlarge.</p>
+          </div>
+        </div>
 
         <div class="cs-narrative">
           <h4>The Gap Nobody's Closing</h4>
