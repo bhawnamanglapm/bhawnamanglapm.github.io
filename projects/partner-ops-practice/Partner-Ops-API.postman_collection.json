@@ -143,8 +143,8 @@
               "script": {
                 "exec": [
                   "pm.test('status is 200', function () { pm.response.to.have.status(200); });",
-                  "const data = pm.response.json();",
-                  "pm.collectionVariables.set('lastPartnerId', data.partner_id);"
+                  "const payload = pm.response.json();",
+                  "pm.collectionVariables.set('lastPartnerId', payload.partner_id);"
                 ],
                 "type": "text/javascript"
               }
@@ -464,8 +464,8 @@
                 "exec": [
                   "pm.test('status is 200', function () { pm.response.to.have.status(200); });",
                   "pm.test('response has stuck_agreements array', function () {",
-                  "  const data = pm.response.json();",
-                  "  pm.expect(data.stuck_agreements).to.be.an('array');",
+                  "  const payload = pm.response.json();",
+                  "  pm.expect(payload.stuck_agreements).to.be.an('array');",
                   "});"
                 ],
                 "type": "text/javascript"
@@ -545,8 +545,8 @@
               "script": {
                 "exec": [
                   "pm.test('status is 201', function () { pm.response.to.have.status(201); });",
-                  "const data = pm.response.json();",
-                  "pm.collectionVariables.set('createdDiscrepancyId', data.discrepancy_id);"
+                  "const payload = pm.response.json();",
+                  "pm.collectionVariables.set('createdDiscrepancyId', payload.discrepancy_id);"
                 ],
                 "type": "text/javascript"
               }
