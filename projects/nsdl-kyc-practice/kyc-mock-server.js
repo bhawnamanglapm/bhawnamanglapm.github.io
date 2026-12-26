@@ -1,5 +1,5 @@
 /**
- * Bajaj Finserv – NSDL KYC API (practice mock)
+ * KYC verification API (practice mock)
  *
  * A self-directed practice exercise, not a real NSDL integration. Simulates a
  * realistic third-party KYC verification endpoint with actual validation
