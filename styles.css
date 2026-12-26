@@ -311,12 +311,11 @@
      replace its content with a plain sequential count via a CSS counter —
      counted in final DOM order, so it's always correct after JS re-sorts,
      across both the pinned track and the recency-sorted one below it.
-     travel-tech-more.html keeps the real Tn text; its cat-sections stay in
-     a fixed curated order where the project numbers still read sensibly. */
-  #travel-tech{counter-reset:cs-count}
-  #travel-tech .jcat-group{counter-increment:cs-count}
-  #travel-tech .jnum{font-size:0}
-  #travel-tech .jnum::before{content:counter(cs-count);font-size:12.5px}
+     travel-tech-more.html (#case-list) counts the same way. */
+  #travel-tech,#case-list{counter-reset:cs-count}
+  #travel-tech .jcat-group,#case-list .jcat-group{counter-increment:cs-count}
+  #travel-tech .jnum,#case-list .jnum{font-size:0}
+  #travel-tech .jnum::before,#case-list .jnum::before{content:counter(cs-count);font-size:12.5px}
 
   /* ---------- Journal cards ---------- */
   .jcard{position:relative;background:var(--ink-2);border:1px solid var(--line);border-radius:16px;padding:0;box-shadow:var(--shadow)}
@@ -347,6 +346,13 @@
   .jlinks .k{color:var(--grey);text-transform:uppercase;letter-spacing:.06em;margin-right:6px}
 
   /* ---------- Narrative case study (Problem/Approach/Analysis/Findings/Recommendations) ---------- */
+  /* Problem / decision / trade-off / result, at the top of a case study */
+  .cs-brief{margin:4px 0 22px;border:1px solid var(--line);border-left:3px solid var(--pink);border-radius:12px;background:var(--ink-3);padding:6px 20px}
+  .cs-brief>div{display:grid;grid-template-columns:96px 1fr;gap:16px;padding:12px 0}
+  .cs-brief>div+div{border-top:1px solid var(--line)}
+  .cs-brief dt{font-weight:700;font-size:14px;line-height:1.55;color:var(--paper)}
+  .cs-brief dd{margin:0;font-size:15px;line-height:1.55}
+  @media (max-width:560px){.cs-brief>div{grid-template-columns:1fr;gap:2px}}
   .cs-facts{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 22px}
   .cs-facts .chip{font-size:11.5px;padding:6px 12px}
   .cs-narrative h4{

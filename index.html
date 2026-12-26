@@ -603,6 +603,12 @@
           <span class="jtoggle">view case study →</span>
         </button>
       <div class="jbody">
+        <dl class="cs-brief">
+          <div><dt>Problem</dt><dd>Fintech problems are scattered across outage reports, complaints, regulator notices and news, and none of those feeds suggest what to build.</dd></div>
+          <div><dt>Decision</dt><dd>Put them on one board with a source and a product idea, and hold sensitive claims about a named company until a person approves them.</dd></div>
+          <div><dt>Trade-off</dt><dd>Review is slower, but a wrong fraud or breach claim could harm a real company.</dd></div>
+          <div><dt>Result</dt><dd>Online since 24 Dec 2026, with 26 findings on the board on 25 Dec. AI accuracy and user demand are not measured yet.</dd></div>
+        </dl>
         <div class="cs-facts">
           <span class="chip">Finds recent fintech problems in India, the US, the UK, the EU and Singapore, each with its source and a product idea</span>
           <span class="chip">26 findings on the live board on 25 Dec 2026, open to everyone</span>
@@ -697,6 +703,12 @@
           <span class="jtoggle">view case study →</span>
         </button>
       <div class="jbody">
+        <dl class="cs-brief">
+          <div><dt>Problem</dt><dd>Credit officers read inconsistent bank statements by hand, judge what each transaction is, and have to catch tampering.</dd></div>
+          <div><dt>Decision</dt><dd>Rules first, AI model second, human last. Every row the model returns must pass the same balance check as the statement.</dd></div>
+          <div><dt>Trade-off</dt><dd>Integrity over coverage: a broken balance sends the case to a person (REFER), however high the score is.</dd></div>
+          <div><dt>Result</dt><dd>In testing, the scanner misread ₹1,532.40 as ₹1,632.40 and the check stopped a wrong approval. It is a proof of concept, not yet calibrated on real loan outcomes.</dd></div>
+        </dl>
         <div class="cs-facts">
           <span class="chip">3 interfaces, 1 shared engine — hosted page, local app, and CLI all produce identical output</span>
           <span class="chip">Now a real backend API: SQLite job storage, a fair multi-user queue, millisecond re-scoring on review</span>
@@ -836,6 +848,12 @@
           <span class="jtoggle">view case study →</span>
         </button>
       <div class="jbody">
+        <dl class="cs-brief">
+          <div><dt>Problem</dt><dd>In this simulation, merchants handle card disputes by email and spreadsheets, and 9% of closed disputes are lost only because the deadline passed.</dd></div>
+          <div><dt>Decision</dt><dd>Build one portal for deadlines, evidence and payouts. Fraud operations gets a read-only case reference in the first release.</dd></div>
+          <div><dt>Trade-off</dt><dd>Fraud operations wanted full case management in the first release. It waits for Phase 2 instead.</dd></div>
+          <div><dt>Result</dt><dd>24 requirements traced to 62 test cases. Over three years the business case is worth $149k (NPV) in the base case and loses $839k in the conservative one. All figures are fictional.</dd></div>
+        </dl>
         <div class="cs-facts">
           <span class="chip">17 real artifacts across 7 stages, discovery to post-launch</span>
           <span class="chip">47-item backlog across 9 epics (252 MVP points); 24 requirements traced to 62 test cases + 9 compliance controls</span>
@@ -980,6 +998,12 @@
           <span class="jtoggle">view case study →</span>
         </button>
       <div class="jbody">
+        <dl class="cs-brief">
+          <div><dt>Problem</dt><dd>A lending app depends on a third-party KYC check. Getting a response back does not prove the check worked.</dd></div>
+          <div><dt>Decision</dt><dd>Write down the 9 expected results before testing, then test against a mock server that runs real validation logic.</dd></div>
+          <div><dt>Trade-off</dt><dd>A mock let me trigger every failure on purpose, but it does not show how the real NSDL service behaves.</dd></div>
+          <div><dt>Result</dt><dd>9 of 9 scenarios matched on a second run with different data. In a separate drill, reading the response body caught a wrong request that had still returned 200 OK.</dd></div>
+        </dl>
         <div class="cs-facts">
           <span class="chip">Real Node.js mock server with actual validation logic, not canned responses</span>
           <span class="chip">9 real test scenarios: connectivity → auth → request validation → business logic → server error</span>
