@@ -738,6 +738,19 @@
         </div>
         <p class="cs-tools" style="font-size:12.5px;color:var(--grey);margin:0 0 14px"><strong style="color:var(--paper)">Tools used:</strong> Node.js 18, pdf.js (digital-PDF text layer), Tesseract.js (OCR for scans/images), xlsx (Excel ingestion), SQLite (job/result storage), the Claude API via forced tool use for extraction and classification. Three shells — a hosted claude.ai Artifact (rules-only, since a static page can't hold an API key), a local Node backend (LLM-enabled, now with a REST API), and a CLI — all run the same pipeline, so the JSON a CLI run produces matches what the UI and the API show.</p>
 
+        <a href="https://claude.ai/artifact/JkAAGFzSJga3bhCpKa9Vk4" target="_blank" rel="noopener" style="display:block;margin:20px 0 4px">
+          <img src="projects/ledgerlens/screenshots/risk-summary-high-foir-decline.png" width="1366" height="900" alt="LedgerLens risk summary: a score of 853 out of 1000, rated Excellent, with a DECLINE decision because loan repayments are above the 65% limit" loading="lazy" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--line);box-shadow:var(--shadow)">
+        </a>
+        <p style="font-size:12.5px;color:var(--grey);margin:8px 0 16px">A score of 853 is rated Excellent, but the decision is Decline because loan repayments take 73% of income. The test statement is made up. Click to open the live demo.</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;align-items:start">
+          <div>
+            <a href="projects/ledgerlens/screenshots/review-queue-cheques.png" target="_blank" rel="noopener" style="display:block">
+              <img src="projects/ledgerlens/screenshots/review-queue-cheques.png" width="1366" height="900" alt="LedgerLens review queue: two large cheque transactions with low confidence, each with a category to confirm or change" loading="lazy" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--line);box-shadow:var(--shadow)">
+            </a>
+            <p style="font-size:12.5px;color:var(--grey);margin:8px 0 16px">The review queue shows a person only the items that could change the decision. Click to enlarge.</p>
+          </div>
+        </div>
+
         <div class="practice-note" style="margin:0 0 18px">
           <p style="margin:0 0 10px"><strong>Executive summary</strong></p>
           <p style="margin:0">
@@ -880,6 +893,31 @@
           <span class="chip">Simulation project — fictional merchants, figures and teams; not an actual client system</span>
         </div>
         <p class="cs-tools" style="font-size:12.5px;color:var(--grey);margin:0 0 14px"><strong style="color:var(--paper)">Tools used:</strong> Excel (live-formula workbooks), Word, PowerPoint, HTML (wireframes + interactive SQL lab), SQLite. Built with AI assistance for drafting, the same way I'd use it on real client work.</p>
+
+        <a href="projects/merchant-dispute-hub/03-design/Dispute_Hub_Wireframes.html" target="_blank" rel="noopener" style="display:block;margin:20px 0 4px">
+          <img src="projects/merchant-dispute-hub/screenshots/dispute-inbox.png" width="1488" height="852" alt="Dispute inbox wireframe: counts of open and urgent disputes above a table showing each dispute, its reason, amount, days left, status and a Respond button" loading="lazy" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--line);box-shadow:var(--shadow)">
+        </a>
+        <p style="font-size:12.5px;color:var(--grey);margin:8px 0 16px">Wireframe of the merchant dispute inbox, sorted by deadline. The data is fictional. Click to open all 13 wireframes.</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;align-items:start">
+          <div>
+            <a href="projects/merchant-dispute-hub/screenshots/respond-with-evidence.png" target="_blank" rel="noopener" style="display:block">
+              <img src="projects/merchant-dispute-hub/screenshots/respond-with-evidence.png" width="1488" height="1176" alt="Respond with evidence wireframe: file upload with checks for hidden card numbers, an evidence checklist, a note and the deadline" loading="lazy" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--line);box-shadow:var(--shadow)">
+            </a>
+            <p style="font-size:12.5px;color:var(--grey);margin:8px 0 16px">Responding with evidence: a checklist, file checks and the deadline. Click to enlarge.</p>
+          </div>
+          <div>
+            <a href="projects/merchant-dispute-hub/screenshots/ops-work-queue.png" target="_blank" rel="noopener" style="display:block">
+              <img src="projects/merchant-dispute-hub/screenshots/ops-work-queue.png" width="1488" height="854" alt="Operations work queue wireframe: disputes that need action, earliest deadline first, with a panel to map an unknown reason code" loading="lazy" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--line);box-shadow:var(--shadow)">
+            </a>
+            <p style="font-size:12.5px;color:var(--grey);margin:8px 0 16px">The internal work queue for dispute operations. Click to enlarge.</p>
+          </div>
+          <div>
+            <a href="projects/merchant-dispute-hub/screenshots/sql-lab.png" target="_blank" rel="noopener" style="display:block">
+              <img src="projects/merchant-dispute-hub/screenshots/sql-lab.png" width="1560" height="1350" alt="SQL lab: a window-function lesson with the query, a Run button and the results table" loading="lazy" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--line);box-shadow:var(--shadow)">
+            </a>
+            <p style="font-size:12.5px;color:var(--grey);margin:8px 0 16px">The SQL lab, running a query on simulated data. Click to enlarge.</p>
+          </div>
+        </div>
 
         <div class="cs-narrative">
           <h4>The Problem (Simulated)</h4>
