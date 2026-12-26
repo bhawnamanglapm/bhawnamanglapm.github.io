@@ -1,6 +1,6 @@
 # Partner Distribution OS: Product Requirements Document
 
-**Status:** Draft v1, July 2026. Design only, not built. | **Owner:** Bhawna Mangla | **Type:** Self-directed portfolio project, not client or employer work
+**Status:** Draft v2, December 2026 (v1: July 2026). Design only, not built. The changes are listed in the [design review](DESIGN_REVIEW.md). | **Owner:** Bhawna Mangla | **Type:** Self-directed portfolio project, not client or employer work
 
 The problem is shared by businesses that sell financial products through partners: fixed deposit and bond platforms, insurance point-of-sale (POSP) networks, and lenders (NBFCs) that use sales agents (DSAs).
 
@@ -66,19 +66,31 @@ These are targets. Nothing has been measured.
 ### P0: must have
 
 **Trust Engine**
-- [ ] A partner registers with a type (individual or non-individual), contact details and an identifying document number
-- [ ] The system checks for an existing match and blocks or flags the registration
-- [ ] Partner status follows `pending → verified → active → suspended`
-- **Acceptance:** *given* two registrations with the same PAN and phone number, *when* the second is submitted, *then* it is flagged as a duplicate and not auto-approved
+- [ ] A partner registers with a type (individual or non-individual), contact details, region and an identifying document number
+- [ ] The system compares PAN and phone separately with existing partners. The same PAN is a duplicate and can't be approved as a new partner. The same phone alone goes to review. The name is shown to the reviewer but never decides the result. Rejected applications are ignored, so a person can apply again
+- [ ] Partner status follows the steps below, and every change is logged with who made it and why
+
+| From | To | What has to be true | Who |
+|---|---|---|---|
+| `pending` | `verified` | Documents pass and there is no duplicate | System, or an admin after a review |
+| `pending` or `verified` | `rejected` | Documents fail, or it is a duplicate. Final: the person applies again | Admin |
+| `verified` | `active` | A valid certification is on file | System for low risk, admin for the rest |
+| `active` | `suspended` | Certification expired, or fraud confirmed | System for expiry, admin for fraud |
+| `suspended` | `active` | A new valid certification, and any fraud flag resolved | Admin |
+
+- **Acceptance:** *given* two registrations with the same PAN and phone number, *when* the second is submitted, *then* it is flagged as a duplicate and not auto-approved, even if the name is spelled differently
 
 **Payout Engine**
 - [ ] Commission is calculated at the first-year or renewal rate for a completed transaction
-- [ ] A payout is blocked if the partner is not `active`
+- [ ] A new payout is rejected if the partner is not `active`. A payout already pending when the partner is suspended is `held`, and released when they return
+- [ ] Every held or rejected payout carries a reason code
 - **Acceptance:** *given* a `suspended` partner, *when* a transaction is submitted for payout, *then* it is rejected with a clear reason code
 
 **Compliance Workflow**
 - [ ] Every partner has a certification expiry date, and expiry moves them to `suspended`
+- [ ] The expiry date is also checked on every transaction, so a lapse blocks at once and not at the next daily check
 - **Acceptance:** *given* an expiry date that has passed, *when* the daily check runs, *then* the partner is suspended and pending payouts are held
+- **Acceptance:** *given* a certification that expired yesterday and a daily check that has not run, *when* the partner submits a transaction, *then* it is blocked with the reason `cert_expired`
 
 ### P1: strengthens the MVP
 
@@ -115,7 +127,7 @@ These are targets. Nothing has been measured.
 
 ## 7. Open questions
 
-- **[Product]** Exact or fuzzy matching for duplicates? Fuzzy catches name variants and swapped digits but can block real partners, so it needs a tolerance.
+- **[Product]** Should near matches, such as two swapped digits in a phone number, also go to review? v2 matches PAN and phone exactly.
 - **[Compliance]** Does an expired partner get a grace period, or is it a hard cut-off? This is a policy decision, not an engineering one.
 - **[Engineering]** At what partner count does SQLite slow down the dashboard queries?
 - **[Data]** What is a "trailing average": the last 3 periods, or 6?

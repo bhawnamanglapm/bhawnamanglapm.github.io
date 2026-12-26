@@ -171,8 +171,8 @@
             <div class="jcard-illus" style="background:linear-gradient(135deg,#0EA5E9,#1E3A8A)">🤝</div>
             <div>
               <div class="jtitle">Partner Distribution OS — PRD &amp; System Design</div>
-              <div class="jmeta">Design project · July 2026, reviewed December 2026 · not built, not client or employer work</div>
-              <div class="jtools"><b>Tools:</b> Claude, Markdown, Python (Pydantic data model), SVG</div>
+              <div class="jmeta">Design project · July 2026, improved December 2026 · not built, not client or employer work</div>
+              <div class="jtools"><b>Tools:</b> Claude, Markdown, Python (Pydantic, pytest), HTML wireframes, SVG</div>
             </div>
           </div>
           <span class="jtoggle">view case study →</span>
@@ -182,7 +182,7 @@
         <div class="cs-facts">
           <span class="chip">5 modules on one partner record</span>
           <span class="chip">PRD with P0, P1 and P2 requirements</span>
-          <span class="chip">6-table data model</span>
+          <span class="chip">4 wireframes, 7-table data model</span>
           <span class="chip">Design only, no working product</span>
         </div>
         <a href="projects/partner-distribution-os/architecture.svg" target="_blank" rel="noopener" style="display:block;margin:20px 0 4px">
@@ -210,17 +210,53 @@
             <li><strong>Rules, not machine learning, for fraud.</strong> A compliance team can read and defend a rule, and there is no labelled data to train a model on.</li>
             <li><strong>A lapse blocks payment.</strong> A report about expired partners can be ignored. A blocked payout can't.</li>
           </ul>
-          <h4>What a Later Review Found</h4>
-          <p>In December I checked the PRD against the data model, with Claude's help, and found six gaps. The biggest: the duplicate check combined name, phone and PAN into one code, so a small spelling change in the name would hide a duplicate. The fix is to match PAN and phone separately.</p>
+          <h4>What I Fixed in Version 2</h4>
+          <p>In December I checked the PRD against the data model, with Claude's help. That turned up seven gaps, now fixed in the design. The three that mattered most:</p>
+          <ul>
+            <li><strong>Duplicates could slip through.</strong> Version 1 combined name, phone and PAN into one code, so one spelling change hid a duplicate. PAN and phone are now compared separately.</li>
+            <li><strong>Expiry was checked once a day.</strong> A partner could sell in the hours between. The date is now checked on every transaction.</li>
+            <li><strong>A suspended partner had no way back.</strong> Every status change now has a condition, an owner and a log entry.</li>
+          </ul>
+          <h4>The Screens</h4>
+          <p>Low-fidelity wireframes with fictional people and amounts. Click to enlarge.</p>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;align-items:start">
+          <div>
+            <a href="projects/partner-distribution-os/screenshots/admin-dashboard.png" target="_blank" rel="noopener" style="display:block">
+              <img src="projects/partner-distribution-os/screenshots/admin-dashboard.png" width="1120" height="679" alt="Admin dashboard wireframe: five totals, filters and a table of partners with status, certificate date, payout and what needs attention" loading="lazy" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--line);box-shadow:var(--shadow)">
+            </a>
+            <p style="font-size:12.5px;color:var(--grey);margin:8px 0 16px">Admin dashboard: who is active, expiring or needs a person today.</p>
+          </div>
+          <div>
+            <a href="projects/partner-distribution-os/screenshots/duplicate-review.png" target="_blank" rel="noopener" style="display:block">
+              <img src="projects/partner-distribution-os/screenshots/duplicate-review.png" width="1120" height="553" alt="Duplicate review wireframe: a new application and an existing partner with the same PAN and phone but different spellings of the name" loading="lazy" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--line);box-shadow:var(--shadow)">
+            </a>
+            <p style="font-size:12.5px;color:var(--grey);margin:8px 0 16px">Duplicate review: the case version 1 would have missed.</p>
+          </div>
+          <div>
+            <a href="projects/partner-distribution-os/screenshots/registration.png" target="_blank" rel="noopener" style="display:block">
+              <img src="projects/partner-distribution-os/screenshots/registration.png" width="1120" height="776" alt="Registration wireframe: the application form beside the four answers an applicant can get" loading="lazy" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--line);box-shadow:var(--shadow)">
+            </a>
+            <p style="font-size:12.5px;color:var(--grey);margin:8px 0 16px">Registration, and the four answers an applicant can get.</p>
+          </div>
+          <div>
+            <a href="projects/partner-distribution-os/screenshots/partner-record.png" target="_blank" rel="noopener" style="display:block">
+              <img src="projects/partner-distribution-os/screenshots/partner-record.png" width="1120" height="531" alt="Partner record wireframe: a suspended partner, a held payout with its reason, and the status history" loading="lazy" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--line);box-shadow:var(--shadow)">
+            </a>
+            <p style="font-size:12.5px;color:var(--grey);margin:8px 0 16px">Partner record: why someone is blocked, and the way back.</p>
+          </div>
+        </div>
+        <div class="cs-narrative">
           <h4>Status</h4>
-          <p>This is a design, not a working product. I wrote it with Claude's help in July 2026. The targets in the PRD have not been measured, and there has been no user research. Next would be wireframes, then the Trust Engine.</p>
+          <p>This is a design, not a working product. I wrote it with Claude's help in July 2026 and improved it in December. The rules for duplicates, status changes and expiry are written in Python and pass 9 tests on made-up partners. The targets in the PRD have not been measured, and there has been no user research. Next would be testing the wireframes with people who manage partners.</p>
         </div>
 
         <div class="jlinks">
           <span><span class="k">PRD</span><a href="https://github.com/bhawnamanglapm/bhawnamanglapm.github.io/blob/main/projects/partner-distribution-os/PRD.md" target="_blank" rel="noopener" style="color:var(--lime);text-decoration:none;border-bottom:1px solid var(--lime)">requirements →</a></span>
           <span><span class="k">Plan</span><a href="https://github.com/bhawnamanglapm/bhawnamanglapm.github.io/blob/main/projects/partner-distribution-os/BUILD_PLAN.md" target="_blank" rel="noopener" style="color:var(--lime);text-decoration:none;border-bottom:1px solid var(--lime)">build plan →</a></span>
           <span><span class="k">Data</span><a href="https://github.com/bhawnamanglapm/bhawnamanglapm.github.io/blob/main/projects/partner-distribution-os/models.py" target="_blank" rel="noopener" style="color:var(--lime);text-decoration:none;border-bottom:1px solid var(--lime)">data model →</a></span>
-          <span><span class="k">Review</span><a href="https://github.com/bhawnamanglapm/bhawnamanglapm.github.io/blob/main/projects/partner-distribution-os/DESIGN_REVIEW.md" target="_blank" rel="noopener" style="color:var(--lime);text-decoration:none;border-bottom:1px solid var(--lime)">six gaps →</a></span>
+          <span><span class="k">Screens</span><a href="projects/partner-distribution-os/wireframes.html" target="_blank" rel="noopener" style="color:var(--lime);text-decoration:none;border-bottom:1px solid var(--lime)">wireframes →</a></span>
+          <span><span class="k">Review</span><a href="https://github.com/bhawnamanglapm/bhawnamanglapm.github.io/blob/main/projects/partner-distribution-os/DESIGN_REVIEW.md" target="_blank" rel="noopener" style="color:var(--lime);text-decoration:none;border-bottom:1px solid var(--lime)">seven fixes →</a></span>
 
         </div>
       </div>

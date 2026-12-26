@@ -49,7 +49,7 @@ SELF-DRIVEN CASE STUDIES / PROJECTS (self-directed portfolio work, not client wo
 - Flight Delay Prediction Dashboard — an interactive dashboard over a modeled dataset of 8,000 flights, surfacing delay patterns by route, airline, season, and time of day.
 - Weft — a self-built AI workflow-to-automation copilot.
 - Career Copilot — an 18-agent AI job-application system she built herself.
-- Partner Distribution OS — a self-directed design project (July 2026, reviewed December 2026): PRD, build plan, data model and architecture for verifying, paying and monitoring sales partners. Design only; it has not been built and is not employer work.
+- Partner Distribution OS — a self-directed design project (July 2026, improved December 2026): PRD, wireframes, build plan, data model and architecture for verifying, paying and monitoring sales partners. Design only; it has not been built and is not employer work.
 - Franchise-in-a-Box OS — a take-home assignment for an AI PM role: a live prototype inbox where an AI WhatsApp sales agent hands chats to a person on 8 measurable triggers. WhatsApp and the AI replies are simulated; Claude Code wrote the code.
 - Lead Inbox Assistant — a 4-step Zapier workflow that summarises and scores new sales leads; tested on two fictional leads only.
 

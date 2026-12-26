@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Partner Distribution OS: wireframes</title>
+<meta name="description" content="Low-fidelity wireframes for Partner Distribution OS: registration, admin dashboard, duplicate review and partner record. Fictional data.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f4f6;color:#1f2937;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+main{max-width:1160px;margin:0 auto;padding:32px 20px 60px}h1{font-size:28px;line-height:1.2;margin:0 0 8px}.lead{max-width:720px;margin:0 0 10px}
+nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin:16px 0 0}a{color:#1d4ed8}
+section{margin-top:44px;scroll-margin-top:16px}h2{font-size:20px;margin:0 0 4px}.why{margin:0 0 14px;max-width:760px;color:#4b5563}
+.screen{background:#fff;border:2px solid #6b7280;border-radius:10px;overflow:hidden}.bar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:11px 18px;background:#e5e7eb;border-bottom:2px solid #6b7280;font-weight:600}.bar span{font-weight:400;color:#4b5563}
+.in{padding:22px}.two{display:grid;grid-template-columns:1fr 1fr;gap:22px}h3{font-size:17px;margin:0 0 12px}.lab{font-weight:600;font-size:14px;margin:0 0 4px}
+.box{border:1.5px solid #9ca3af;border-radius:6px;padding:9px 11px;margin-bottom:14px;background:#fff}.hint{font-size:13px;color:#4b5563;margin:-9px 0 14px}
+.seg{display:flex;margin-bottom:14px}.seg div{flex:1;text-align:center;border:1.5px solid #6b7280;padding:8px}.seg .on{background:#374151;color:#fff}.seg div:first-child{border-radius:6px 0 0 6px}.seg div:last-child{border-radius:0 6px 6px 0;border-left:0}
+.btn{display:inline-block;border:1.5px solid #374151;border-radius:6px;padding:9px 16px;font-weight:600;margin:0 8px 8px 0}.pri{background:#374151;color:#fff}.off{border-color:#9ca3af;color:#6b7280;border-style:dashed}
+.card{border:1.5px solid #9ca3af;border-radius:8px;padding:14px 16px;margin-bottom:12px}.card p{margin:4px 0 0}
+.kpi{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:18px}.kpi .card{margin:0}.kpi b{display:block;font-size:23px}.kpi span{font-size:13.5px;color:#4b5563}
+.filters{display:flex;flex-wrap:wrap;gap:10px}.filters .box{margin:0 0 14px}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14.5px}th,td{text-align:left;padding:10px;border-bottom:1px solid #d1d5db;vertical-align:top}th{background:#f3f4f6}
+.tag{display:inline-block;border:1.5px solid #374151;border-radius:20px;padding:1px 10px;font-size:13px;font-weight:600;white-space:nowrap}.warn{background:#fef3c7}.stop{background:#fee2e2}.ok{background:#dcfce7}
+@media(max-width:760px){.two{grid-template-columns:1fr}.kpi{grid-template-columns:1fr 1fr}.in{padding:16px}#dash table{min-width:760px}}
+</style></head><body><main>
+<h1>Partner Distribution OS: wireframes</h1>
+<p class="lead">Four low-fidelity screens for PRD v2, December 2026. They show what goes where, not the final look. Nothing here is clickable, and every person and amount is fictional.</p>
+<nav><a href="#register">1. Registration</a><a href="#dash">2. Admin dashboard</a><a href="#dup">3. Duplicate review</a><a href="#record">4. Partner record</a></nav>
+
+<section id="register"><h2>1. Partner registration</h2><p class="why">One form, then a clear answer. The applicant always knows what happens next, but never sees another partner's details.</p>
+<div class="screen"><div class="bar">Become a partner <span>Help</span></div><div class="in two"><div><h3>Your details</h3>
+<p class="lab">I am registering as</p><div class="seg"><div class="on">An individual</div><div>A business</div></div>
+<p class="lab">Full name, as on your PAN card</p><div class="box">Meera Nair</div>
+<p class="lab">Mobile number</p><div class="box">+91 90000 00012</div><p class="hint">We'll send a code to confirm it.</p>
+<p class="lab">Email</p><div class="box">meera@example.com</div>
+<p class="lab">PAN</p><div class="box">BBBBB1111B</div>
+<p class="lab">Region</p><div class="box">South ▾</div>
+<p class="lab">Certificate</p><div class="box">certificate.pdf · valid to 14 Aug 2027</div>
+<span class="btn pri">Submit application</span></div>
+<div><h3>What the applicant sees next</h3>
+<div class="card"><span class="tag ok">Approved</span><p><b>You're ready to sell.</b></p><p>Your documents and certificate are valid.</p></div>
+<div class="card"><span class="tag warn">In review</span><p><b>We need to check one detail.</b></p><p>A person is looking at your application. You don't need to do anything.</p></div>
+<div class="card"><span class="tag warn">Certificate needed</span><p><b>Your identity is verified.</b></p><p>Upload a valid certificate to start selling.</p></div>
+<div class="card"><span class="tag stop">Not approved</span><p><b>Your PAN couldn't be verified.</b></p><p>Check the number and apply again, or contact support.</p></div></div></div></div></section>
+
+<section id="dash"><h2>2. Admin dashboard</h2><p class="why">Answers three questions at a glance: who is active, who is about to expire, and what needs a person today.</p>
+<div class="screen"><div class="bar">Partners <span>26 Dec 2026 · Operations admin</span></div><div class="in">
+<div class="kpi"><div class="card"><b>31</b><span>Active, of 40 partners</span></div><div class="card"><b>5</b><span>Certificates expiring in 30 days</span></div><div class="card"><b>3</b><span>Applications to review</span></div><div class="card"><b>₹4,82,500</b><span>Paid this month</span></div><div class="card"><b>₹18,400</b><span>Payouts on hold</span></div></div>
+<div class="filters"><div class="box">Status: All ▾</div><div class="box">Product: All ▾</div><div class="box">Region: All ▾</div><div class="box">Search by name or ID</div></div>
+<div class="tw"><table><thead><tr><th>Partner</th><th>Region</th><th>Product</th><th>Status</th><th>Certificate</th><th>This month</th><th>Needs attention</th></tr></thead><tbody>
+<tr><td><b>Anita Deshmukh</b><br>Individual</td><td>West</td><td>None yet</td><td><span class="tag warn">Pending</span></td><td>30 Sep 2027</td><td>None</td><td>Same PAN as another partner</td></tr>
+<tr><td><b>Rohan Gupta</b><br>Individual</td><td>North</td><td>Insurance</td><td><span class="tag stop">Suspended</span></td><td>Expired 20 Dec 2026</td><td>₹6,200 held</td><td>Needs a new certificate</td></tr>
+<tr><td><b>Sahyadri Advisors</b><br>Business</td><td>West</td><td>Loans</td><td><span class="tag ok">Active</span></td><td>30 Nov 2027</td><td>₹46,900 paid</td><td>Payout is 3.5x their average</td></tr>
+<tr><td><b>Kavya Rao</b><br>Individual</td><td>South</td><td>Insurance</td><td><span class="tag ok">Active</span></td><td>9 Jan 2027</td><td>₹8,250 paid</td><td>Expires in 14 days</td></tr>
+<tr><td><b>Meera Nair</b><br>Individual</td><td>South</td><td>Fixed deposit</td><td><span class="tag ok">Active</span></td><td>14 Aug 2027</td><td>₹12,400 paid</td><td>Nothing</td></tr>
+</tbody></table></div><p style="margin:12px 0 0;color:#4b5563">Showing 5 of 40, most urgent first</p></div></div></section>
+
+<section id="dup"><h2>3. Duplicate review</h2><p class="why">The July design would have missed this one, because the name is spelled differently. PAN and phone are now compared separately.</p>
+<div class="screen"><div class="bar">Possible duplicate <span>Application from Anita Deshmukh</span></div><div class="in">
+<div class="tw"><table><thead><tr><th></th><th>New application</th><th>Existing partner</th><th>Result</th></tr></thead><tbody>
+<tr><th>PAN</th><td>•••••0000A</td><td>•••••0000A</td><td><span class="tag stop">Same</span></td></tr>
+<tr><th>Phone</th><td>•••••• 0001</td><td>•••••• 0001</td><td><span class="tag stop">Same</span></td></tr>
+<tr><th>Name</th><td>Anita Deshmukh</td><td>Aneeta Deshmukh</td><td><span class="tag warn">Similar</span></td></tr>
+<tr><th>Status</th><td>Pending</td><td>Active since 5 Jan 2026</td><td></td></tr></tbody></table></div>
+<div class="card" style="margin-top:16px"><b>Why this was flagged</b><p>Two partners can't share a PAN. A phone match alone would come here too, but could be approved, because families and offices share numbers.</p></div>
+<p class="lab">Reason (saved in the log)</p><div class="box">Same person, applied twice</div>
+<span class="btn pri">Reject as duplicate</span><span class="btn">Open existing partner</span><span class="btn off">Approve as new: not possible, same PAN</span></div></div></section>
+
+<section id="record"><h2>4. Partner record</h2><p class="why">Shows why a partner is blocked, what money is waiting, and the way back.</p>
+<div class="screen"><div class="bar">Rohan Gupta <span>Individual · North · Insurance</span></div><div class="in two"><div>
+<div class="card"><span class="tag stop">Suspended</span><p><b>Certificate expired on 20 Dec 2026</b></p><p>New transactions are blocked. Reason: cert_expired</p></div>
+<h3>To reactivate</h3><p>☐ New valid certificate<br>☑ No open fraud flags</p><span class="btn pri">Request certificate</span><span class="btn off">Reactivate: needs a certificate</span>
+<h3 style="margin-top:18px">Payouts</h3><table><tbody><tr><td>December</td><td>₹6,200</td><td><span class="tag warn">Held</span><br>cert_expired</td></tr><tr><td>November</td><td>₹7,100</td><td><span class="tag ok">Paid</span></td></tr></tbody></table></div>
+<div><h3>Status history</h3><table><thead><tr><th>Date</th><th>Change</th><th>By</th></tr></thead><tbody>
+<tr><td>21 Dec 2026</td><td>Active → Suspended<br>Certificate expired</td><td>System</td></tr>
+<tr><td>22 Dec 2025</td><td>Verified → Active<br>Valid certificate, low risk</td><td>System</td></tr>
+<tr><td>22 Dec 2025</td><td>Pending → Verified<br>Documents passed, no duplicate</td><td>System</td></tr></tbody></table>
+<h3 style="margin-top:22px">Blocked transactions</h3><table><tbody><tr><td>21 Dec 2026, 09:10</td><td>Term insurance</td><td>cert_expired</td></tr></tbody></table></div></div></div></section>
+<p style="margin-top:40px"><a href="https://bhawnamanglapm.github.io/travel-tech-more.html#case-partner-distribution-os">Back to the case study</a></p>
+</main></body></html>

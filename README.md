@@ -62,7 +62,7 @@ Case studies that have files behind them (documents, datasets, prototypes) each 
 | [lead-inbox-assistant-zapier](https://github.com/bhawnamanglapm/lead-inbox-assistant-zapier) | Lead Inbox Assistant (Zapier; tested on two fictional leads) |
 | [travel-problem-radar-case-study](https://github.com/bhawnamanglapm/travel-problem-radar-case-study) | Travel Problem Radar (prototype; live page refreshed every 5 hours, AI findings not yet scored) |
 
-Partner Distribution OS (PRD and system design, not built) is kept in this repo, in [projects/partner-distribution-os](projects/partner-distribution-os).
+Partner Distribution OS (PRD, wireframes and system design, not built) is kept in this repo, in [projects/partner-distribution-os](projects/partner-distribution-os).
 
 Weft and Career Copilot already had their own repos ([Weft](https://github.com/bhawnamanglapm/Weft), [Career_Copilot](https://github.com/bhawnamanglapm/Career_Copilot)).
 
