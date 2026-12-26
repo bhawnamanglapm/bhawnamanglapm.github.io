@@ -24,7 +24,8 @@
             .map(function(c){ return c.getAttribute('data-updated'); });
           g.dataset.sortDate = dates.length ? dates.sort().slice(-1)[0] : '';
         });
-        groups.sort(function(a, b){
+        // data-fixed-order keeps the order written in the HTML (Fintech leads with PCMS).
+        if(!container.hasAttribute('data-fixed-order')) groups.sort(function(a, b){
           var da = a.dataset.sortDate, db = b.dataset.sortDate;
           if(da && db) return da === db ? 0 : (da < db ? 1 : -1);
           if(da && !db) return -1;

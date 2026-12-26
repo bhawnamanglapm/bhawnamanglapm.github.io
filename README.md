@@ -41,7 +41,7 @@ Console data, and the deployed Worker's live behavior beyond a CORS preflight.
 
 ## Case-study repositories
 
-Case studies that have files behind them (documents, datasets, prototypes) each have their own public repo, linked from their card on [travel-tech-more.html](https://bhawnamanglapm.github.io/travel-tech-more.html). The other 26 cards are written analyses with no files, so they have no repo. The `projects/` folders here are unchanged.
+Case studies that have files behind them (documents, datasets, prototypes) each have their own public repo, linked from their card on [travel-tech-more.html](https://bhawnamanglapm.github.io/travel-tech-more.html). The other 4 cards have no dedicated repo. The `projects/` folders here are unchanged.
 
 | Repo | Case study |
 |---|---|
