@@ -188,6 +188,31 @@
         </div>
         <p class="cs-tools" style="font-size:12.5px;color:var(--grey);margin:0 0 14px"><strong style="color:var(--paper)">Tools used:</strong> Excel (live-formula workbooks), Word, PowerPoint, HTML (wireframes + interactive SQL lab), SQLite. Built with AI assistance for drafting, the same way I'd use it on real client work.</p>
 
+        <a href="projects/merchant-dispute-hub/03-design/Dispute_Hub_Wireframes.html" target="_blank" rel="noopener" style="display:block;margin:20px 0 4px">
+          <img src="projects/merchant-dispute-hub/screenshots/dispute-inbox.png" width="1488" height="852" alt="Dispute inbox wireframe: counts of open and urgent disputes above a table showing each dispute, its reason, amount, days left, status and a Respond button" loading="lazy" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--line);box-shadow:var(--shadow)">
+        </a>
+        <p style="font-size:12.5px;color:var(--grey);margin:8px 0 16px">Wireframe of the merchant dispute inbox, sorted by deadline. The data is fictional. Click to open all 13 wireframes.</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;align-items:start">
+          <div>
+            <a href="projects/merchant-dispute-hub/screenshots/respond-with-evidence.png" target="_blank" rel="noopener" style="display:block">
+              <img src="projects/merchant-dispute-hub/screenshots/respond-with-evidence.png" width="1488" height="1176" alt="Respond with evidence wireframe: file upload with checks for hidden card numbers, an evidence checklist, a note and the deadline" loading="lazy" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--line);box-shadow:var(--shadow)">
+            </a>
+            <p style="font-size:12.5px;color:var(--grey);margin:8px 0 16px">Responding with evidence: a checklist, file checks and the deadline. Click to enlarge.</p>
+          </div>
+          <div>
+            <a href="projects/merchant-dispute-hub/screenshots/ops-work-queue.png" target="_blank" rel="noopener" style="display:block">
+              <img src="projects/merchant-dispute-hub/screenshots/ops-work-queue.png" width="1488" height="854" alt="Operations work queue wireframe: disputes that need action, earliest deadline first, with a panel to map an unknown reason code" loading="lazy" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--line);box-shadow:var(--shadow)">
+            </a>
+            <p style="font-size:12.5px;color:var(--grey);margin:8px 0 16px">The internal work queue for dispute operations. Click to enlarge.</p>
+          </div>
+          <div>
+            <a href="projects/merchant-dispute-hub/screenshots/sql-lab.png" target="_blank" rel="noopener" style="display:block">
+              <img src="projects/merchant-dispute-hub/screenshots/sql-lab.png" width="1560" height="1350" alt="SQL lab: a window-function lesson with the query, a Run button and the results table" loading="lazy" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--line);box-shadow:var(--shadow)">
+            </a>
+            <p style="font-size:12.5px;color:var(--grey);margin:8px 0 16px">The SQL lab, running a query on simulated data. Click to enlarge.</p>
+          </div>
+        </div>
+
         <div class="cs-narrative">
           <h4>The Problem (Simulated)</h4>
           <p>
@@ -1390,6 +1415,25 @@ Body: { "resolved": true }</div>
           <span class="chip">Non-fabrication enforced structurally, not just prompted</span>
         </div>
         <p class="cs-tools" style="font-size:12.5px;color:var(--grey);margin:0 0 14px"><strong style="color:var(--paper)">Tools used:</strong> Python, Claude API, an 18-agent pipeline architecture (<code>pipeline.py</code>, <code>AGENT_REGISTRY</code>).</p>
+
+        <a href="https://careercopilot19.streamlit.app/" target="_blank" rel="noopener" style="display:block;margin:20px 0 4px">
+          <img src="projects/career-copilot/screenshots/critic-review.png" width="1200" height="820" alt="Critic agent report from a sample run: overall quality 91 out of 100, no critical issues, and one major issue where a time estimate did not match its own parts" loading="lazy" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--line);box-shadow:var(--shadow)">
+        </a>
+        <p style="font-size:12.5px;color:var(--grey);margin:8px 0 16px">The Critic agent reviewing a sample run. It caught a time estimate that did not add up. Click to open the live app.</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;align-items:start">
+          <div>
+            <a href="projects/career-copilot/screenshots/gap-analysis.png" target="_blank" rel="noopener" style="display:block">
+              <img src="projects/career-copilot/screenshots/gap-analysis.png" width="1200" height="1370" alt="Gap analysis report: 8 of 12 job requirements fully met, 2 partly met and 1 critical gap, with evidence for each" loading="lazy" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--line);box-shadow:var(--shadow)">
+            </a>
+            <p style="font-size:12.5px;color:var(--grey);margin:8px 0 16px">Gap analysis: each job requirement checked against the resume. Click to enlarge.</p>
+          </div>
+          <div>
+            <a href="projects/career-copilot/screenshots/demo-run.png" target="_blank" rel="noopener" style="display:block">
+              <img src="projects/career-copilot/screenshots/demo-run.png" width="890" height="1230" alt="Career Copilot demo mode: 15 agents complete, drawn as a network that ends in the final report" loading="lazy" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--line);box-shadow:var(--shadow)">
+            </a>
+            <p style="font-size:12.5px;color:var(--grey);margin:8px 0 16px">Demo mode, which replays saved results for a fictional candidate. Click to enlarge.</p>
+          </div>
+        </div>
 
         <div class="cs-narrative">
           <h4>The Actual Time Cost</h4>
@@ -3046,6 +3090,19 @@ Body: { "resolved": true }</div>
       <span class="chip">Still not measured by a person: whether the AI's sources actually support its summaries — the main open risk</span>
     </div>
     <p class="cs-tools" style="font-size:12.5px;color:var(--grey);margin:0 0 14px"><strong style="color:var(--paper)">Tools used:</strong> React (one component, three ways to run), Claude with its web-search tool, Vercel Functions, Cron and Blob storage, GitHub Actions (the scheduled sweeps), GitHub Pages, esbuild, Razorpay (payments), Resend (email), Google sign-in. Product owner; built with AI (Claude).</p>
+
+        <a href="https://bhawnamanglapm.github.io/travel-problem-radar-case-study/demo/" target="_blank" rel="noopener" style="display:block;margin:20px 0 4px">
+          <img src="projects/travel-problem-radar/screenshots/demo-board.png" width="1280" height="900" alt="Travel Problem Radar demo board: 8 travel problems as cards, each with a source, severity and product opportunity" loading="lazy" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--line);box-shadow:var(--shadow)">
+        </a>
+        <p style="font-size:12.5px;color:var(--grey);margin:8px 0 16px">The public demo board. It replays a saved sample from July 2026. Click to try it.</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;align-items:start">
+          <div>
+            <a href="projects/travel-problem-radar/screenshots/sample-digest.png" target="_blank" rel="noopener" style="display:block">
+              <img src="projects/travel-problem-radar/screenshots/sample-digest.png" width="1366" height="1100" alt="Travel Problem Radar report view: a text digest of the same 8 problems with sources and opportunities" loading="lazy" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--line);box-shadow:var(--shadow)">
+            </a>
+            <p style="font-size:12.5px;color:var(--grey);margin:8px 0 16px">The same sample as a digest that can be copied. Click to enlarge.</p>
+          </div>
+        </div>
 
     <div class="cs-narrative">
       <h4>Why This Project</h4>
