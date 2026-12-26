@@ -163,6 +163,72 @@
     <div class="jcat-group">
       <div class="jcat-head">
         <span class="jnum done" aria-hidden="true"></span>
+        <h3 class="jcat-title">Partner Distribution OS — PRD &amp; System Design</h3>
+      </div>
+      <article class="jcard" data-case="partner-distribution-os" data-updated="2026-12-26">
+        <button class="jhead" type="button">
+          <div class="jhead-left">
+            <div class="jcard-illus" style="background:linear-gradient(135deg,#0EA5E9,#1E3A8A)">🤝</div>
+            <div>
+              <div class="jtitle">Partner Distribution OS — PRD &amp; System Design</div>
+              <div class="jmeta">Design project · July 2026, reviewed December 2026 · not built, not client or employer work</div>
+              <div class="jtools"><b>Tools:</b> Claude, Markdown, Python (Pydantic data model), SVG</div>
+            </div>
+          </div>
+          <span class="jtoggle">view case study →</span>
+        </button>
+      <div class="jbody">
+        <p class="cs-repo" style="margin:0 0 14px"><a href="https://github.com/bhawnamanglapm/bhawnamanglapm.github.io/tree/main/projects/partner-distribution-os" target="_blank" rel="noopener" style="color:var(--lime);text-decoration:none;border-bottom:1px solid var(--lime)">View the files on GitHub →</a></p>
+        <div class="cs-facts">
+          <span class="chip">5 modules on one partner record</span>
+          <span class="chip">PRD with P0, P1 and P2 requirements</span>
+          <span class="chip">6-table data model</span>
+          <span class="chip">Design only, no working product</span>
+        </div>
+        <a href="projects/partner-distribution-os/architecture.svg" target="_blank" rel="noopener" style="display:block;margin:20px 0 4px">
+          <img src="projects/partner-distribution-os/architecture.svg" width="1200" height="775" alt="Architecture diagram: registration portal and admin dashboard, a FastAPI gateway, four modules for trust, payouts, fraud and compliance, and six data tables centred on Partner" loading="lazy" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--line);box-shadow:var(--shadow)">
+        </a>
+        <p style="font-size:12.5px;color:var(--grey);margin:8px 0 16px">The system design. The dashed line is the key loop: an expired certification suspends the partner, which blocks the next payout. Click to enlarge.</p>
+        <div class="cs-narrative">
+          <h4>The Problem</h4>
+          <p>Lenders, insurers and fixed deposit platforms sell through networks of agents and brokers. They have to verify each partner, pay the right commission, catch fraud and stop anyone whose certification has lapsed. When those jobs sit in separate systems, duplicate partners slip in, commission is worked out by hand, and expired partners keep selling.</p>
+          <h4>What I Designed</h4>
+          <p>One system with a single Partner record at the centre, and five modules around it.</p>
+          <div class="ptable2-wrap"><table class="ptable2">
+            <thead><tr><th>Module</th><th>What it does</th></tr></thead>
+            <tbody>
+              <tr><td data-label="Module"><strong>Trust Engine</strong></td><td data-label="What it does">Registers and verifies partners and checks for duplicates</td></tr>
+              <tr><td data-label="Module"><strong>Payout Engine</strong></td><td data-label="What it does">Calculates first-year and renewal commission, and pays active partners only</td></tr>
+              <tr><td data-label="Module"><strong>Dashboard</strong></td><td data-label="What it does">Shows who is active, dormant or about to expire</td></tr>
+              <tr><td data-label="Module"><strong>Fraud Detection</strong></td><td data-label="What it does">Flags duplicate identities and payouts above 3x the partner's own average</td></tr>
+              <tr><td data-label="Module"><strong>Compliance Workflow</strong></td><td data-label="What it does">Suspends a partner when their certification expires</td></tr>
+            </tbody>
+          </table></div>
+          <h4>Key Decisions</h4>
+          <ul>
+            <li><strong>Trust Engine first.</strong> Every other module reads the partner record, so a payout engine built first would run on made-up partners.</li>
+            <li><strong>Rules, not machine learning, for fraud.</strong> A compliance team can read and defend a rule, and there is no labelled data to train a model on.</li>
+            <li><strong>A lapse blocks payment.</strong> A report about expired partners can be ignored. A blocked payout can't.</li>
+          </ul>
+          <h4>What a Later Review Found</h4>
+          <p>In December I checked the PRD against the data model, with Claude's help, and found six gaps. The biggest: the duplicate check combined name, phone and PAN into one code, so a small spelling change in the name would hide a duplicate. The fix is to match PAN and phone separately.</p>
+          <h4>Status</h4>
+          <p>This is a design, not a working product. I wrote it with Claude's help in July 2026. The targets in the PRD have not been measured, and there has been no user research. Next would be wireframes, then the Trust Engine.</p>
+        </div>
+
+        <div class="jlinks">
+          <span><span class="k">PRD</span><a href="https://github.com/bhawnamanglapm/bhawnamanglapm.github.io/blob/main/projects/partner-distribution-os/PRD.md" target="_blank" rel="noopener" style="color:var(--lime);text-decoration:none;border-bottom:1px solid var(--lime)">requirements →</a></span>
+          <span><span class="k">Plan</span><a href="https://github.com/bhawnamanglapm/bhawnamanglapm.github.io/blob/main/projects/partner-distribution-os/BUILD_PLAN.md" target="_blank" rel="noopener" style="color:var(--lime);text-decoration:none;border-bottom:1px solid var(--lime)">build plan →</a></span>
+          <span><span class="k">Data</span><a href="https://github.com/bhawnamanglapm/bhawnamanglapm.github.io/blob/main/projects/partner-distribution-os/models.py" target="_blank" rel="noopener" style="color:var(--lime);text-decoration:none;border-bottom:1px solid var(--lime)">data model →</a></span>
+          <span><span class="k">Review</span><a href="https://github.com/bhawnamanglapm/bhawnamanglapm.github.io/blob/main/projects/partner-distribution-os/DESIGN_REVIEW.md" target="_blank" rel="noopener" style="color:var(--lime);text-decoration:none;border-bottom:1px solid var(--lime)">six gaps →</a></span>
+
+        </div>
+      </div>
+      </article>
+    </div>
+    <div class="jcat-group">
+      <div class="jcat-head">
+        <span class="jnum done" aria-hidden="true"></span>
         <h3 class="jcat-title">Merchant Payment Operations &amp; Dispute Hub</h3>
         <span class="jcat-category">Fintech</span>
       </div>

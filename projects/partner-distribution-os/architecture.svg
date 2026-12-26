@@ -1,0 +1,65 @@
+<svg viewBox="0 0 1200 775" width="1200" height="775" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Partner Distribution OS system architecture"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#546E7A"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7B1FA2"/></marker></defs><rect width="1200" height="775" fill="#fff"/><text x="600" y="32" text-anchor="middle" font-size="23" font-weight="700" fill="#1A2027">Partner Distribution OS: system architecture</text>
+<text x="600" y="55" text-anchor="middle" font-size="14" font-weight="400" fill="#455A64">Design, July 2026. The Trust Engine is the system of record; every other module reads from it or writes back to it.</text>
+<rect x="20" y="72" width="1160" height="108" rx="10" fill="#F5F9FF" stroke="#BBDEFB" stroke-width="1.5" />
+<text x="36" y="92" text-anchor="start" font-size="12.5" font-weight="700" fill="#1565C0">SCREENS</text>
+<rect x="20" y="196" width="1160" height="92" rx="10" fill="#F1F8F4" stroke="#C8E6C9" stroke-width="1.5" />
+<text x="36" y="216" text-anchor="start" font-size="12.5" font-weight="700" fill="#2E7D32">API</text>
+<rect x="20" y="304" width="1160" height="218" rx="10" fill="#FFF8F0" stroke="#FFE0B2" stroke-width="1.5" />
+<text x="36" y="324" text-anchor="start" font-size="12.5" font-weight="700" fill="#BF4E00">CORE MODULES</text>
+<rect x="20" y="538" width="1160" height="196" rx="10" fill="#F5F5F7" stroke="#CFD8DC" stroke-width="1.5" />
+<text x="36" y="558" text-anchor="start" font-size="12.5" font-weight="700" fill="#455A64">DATA: SQLite for the MVP, Postgres later</text>
+<rect x="100" y="104" width="400" height="60" rx="8" fill="#fff" stroke="#1976D2" stroke-width="1.8" />
+<text x="300.0" y="130" text-anchor="middle" font-size="16" font-weight="700" fill="#1A2027">Partner registration portal</text>
+<text x="300.0" y="151" text-anchor="middle" font-size="13" font-weight="400" fill="#455A64">Web form for individual and non-individual partners</text>
+<line x1="300.0" y1="164" x2="300.0" y2="224" stroke="#546E7A" stroke-width="2" marker-end="url(#a)"/>
+<rect x="700" y="104" width="400" height="60" rx="8" fill="#fff" stroke="#1976D2" stroke-width="1.8" />
+<text x="900.0" y="130" text-anchor="middle" font-size="16" font-weight="700" fill="#1A2027">Admin dashboard</text>
+<text x="900.0" y="151" text-anchor="middle" font-size="13" font-weight="400" fill="#455A64">Partner list, totals and filters (Streamlit)</text>
+<line x1="900.0" y1="164" x2="900.0" y2="224" stroke="#546E7A" stroke-width="2" marker-end="url(#a)"/>
+<rect x="100" y="226" width="1000" height="52" rx="8" fill="#fff" stroke="#2E7D32" stroke-width="1.8" />
+<text x="600" y="249" text-anchor="middle" font-size="16" font-weight="700" fill="#1A2027">FastAPI gateway</text>
+<text x="600" y="268" text-anchor="middle" font-size="13" font-weight="400" fill="#455A64">Sign-in, routing, Pydantic validation</text>
+<line x1="180" y1="278" x2="180" y2="334" stroke="#546E7A" stroke-width="2" marker-end="url(#a)"/>
+<rect x="50" y="336" width="260" height="122" rx="8" fill="#fff" stroke="#1976D2" stroke-width="2" />
+<text x="180" y="362" text-anchor="middle" font-size="16" font-weight="700" fill="#1A2027">1. Trust Engine</text>
+<text x="180" y="385" text-anchor="middle" font-size="13" font-weight="400" fill="#455A64">Registration, verification</text>
+<text x="180" y="403" text-anchor="middle" font-size="13" font-weight="400" fill="#455A64">and duplicate check</text>
+<text x="180" y="436" text-anchor="middle" font-size="12.5" font-weight="400" fill="#546E7A">Owns: Partner, VerificationRecord</text>
+<line x1="460" y1="278" x2="460" y2="334" stroke="#546E7A" stroke-width="2" marker-end="url(#a)"/>
+<rect x="330" y="336" width="260" height="122" rx="8" fill="#fff" stroke="#2E7D32" stroke-width="2" />
+<text x="460" y="362" text-anchor="middle" font-size="16" font-weight="700" fill="#1A2027">2. Payout Engine</text>
+<text x="460" y="385" text-anchor="middle" font-size="13" font-weight="400" fill="#455A64">First-year and renewal</text>
+<text x="460" y="403" text-anchor="middle" font-size="13" font-weight="400" fill="#455A64">commission</text>
+<text x="460" y="436" text-anchor="middle" font-size="12.5" font-weight="400" fill="#546E7A">Owns: Transaction, Payout</text>
+<line x1="740" y1="278" x2="740" y2="334" stroke="#546E7A" stroke-width="2" marker-end="url(#a)"/>
+<rect x="610" y="336" width="260" height="122" rx="8" fill="#fff" stroke="#C62828" stroke-width="2" />
+<text x="740" y="362" text-anchor="middle" font-size="16" font-weight="700" fill="#1A2027">3. Fraud Detection</text>
+<text x="740" y="385" text-anchor="middle" font-size="13" font-weight="400" fill="#455A64">Duplicate identity and</text>
+<text x="740" y="403" text-anchor="middle" font-size="13" font-weight="400" fill="#455A64">payout-spike rules</text>
+<text x="740" y="436" text-anchor="middle" font-size="12.5" font-weight="400" fill="#546E7A">Owns: FraudFlag</text>
+<line x1="1020" y1="278" x2="1020" y2="334" stroke="#546E7A" stroke-width="2" marker-end="url(#a)"/>
+<rect x="890" y="336" width="260" height="122" rx="8" fill="#fff" stroke="#7B1FA2" stroke-width="2" />
+<text x="1020" y="362" text-anchor="middle" font-size="16" font-weight="700" fill="#1A2027">4. Compliance Workflow</text>
+<text x="1020" y="385" text-anchor="middle" font-size="13" font-weight="400" fill="#455A64">Tracks certification expiry,</text>
+<text x="1020" y="403" text-anchor="middle" font-size="13" font-weight="400" fill="#455A64">blocks lapsed partners</text>
+<text x="1020" y="436" text-anchor="middle" font-size="12.5" font-weight="400" fill="#546E7A">Owns: ComplianceRecord</text>
+<line x1="310" y1="400" x2="328" y2="400" stroke="#546E7A" stroke-width="2" marker-end="url(#a)"/>
+<line x1="590" y1="400" x2="608" y2="400" stroke="#546E7A" stroke-width="2" marker-end="url(#a)"/>
+<polyline points="1020,458 1020,484 180,484 180,462" fill="none" stroke="#7B1FA2" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#b)"/>
+<text x="600" y="505" text-anchor="middle" font-size="13.5" font-weight="600" fill="#7B1FA2">When a certification expires, the partner is suspended, which blocks the next payout</text>
+<line x1="600" y1="522" x2="600" y2="574" stroke="#546E7A" stroke-width="2" marker-end="url(#a)"/>
+<rect x="60" y="576" width="1080" height="144" rx="8" fill="#fff" stroke="#90A4AE" stroke-width="1.5" stroke-dasharray="3,3"/>
+<rect x="80" y="590" width="340" height="52" rx="6" fill="#E3F2FD" stroke="#1976D2" stroke-width="2" />
+<text x="250" y="613" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0D47A1">Partner</text>
+<text x="250" y="631" text-anchor="middle" font-size="12.5" font-weight="400" fill="#1565C0">every other record points here</text>
+<rect x="430" y="590" width="340" height="52" rx="6" fill="#FAFAFA" stroke="#78909C" stroke-width="1.5" />
+<text x="600" y="621" text-anchor="middle" font-size="14.5" font-weight="400" fill="#37474F">VerificationRecord</text>
+<rect x="780" y="590" width="340" height="52" rx="6" fill="#FAFAFA" stroke="#78909C" stroke-width="1.5" />
+<text x="950" y="621" text-anchor="middle" font-size="14.5" font-weight="400" fill="#37474F">ComplianceRecord</text>
+<rect x="80" y="652" width="340" height="52" rx="6" fill="#FAFAFA" stroke="#78909C" stroke-width="1.5" />
+<text x="250" y="683" text-anchor="middle" font-size="14.5" font-weight="400" fill="#37474F">Transaction</text>
+<rect x="430" y="652" width="340" height="52" rx="6" fill="#FAFAFA" stroke="#78909C" stroke-width="1.5" />
+<text x="600" y="683" text-anchor="middle" font-size="14.5" font-weight="400" fill="#37474F">Payout</text>
+<rect x="780" y="652" width="340" height="52" rx="6" fill="#FAFAFA" stroke="#78909C" stroke-width="1.5" />
+<text x="950" y="683" text-anchor="middle" font-size="14.5" font-weight="400" fill="#37474F">FraudFlag</text>
+<text x="600" y="757" text-anchor="middle" font-size="13.5" font-weight="400" fill="#455A64">Dashboard reads all tables. Build order: Trust, Payout, Dashboard, Fraud, Compliance.</text></svg>
