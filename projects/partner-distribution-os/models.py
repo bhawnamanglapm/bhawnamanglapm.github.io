@@ -1,8 +1,8 @@
-"""Partner Distribution OS: data model (design, July 2026).
+"""Partner Distribution OS: data model, v2 (July 2026, updated December 2026).
 
-Six entities. Partner is the hub; every other record points back to it.
+Seven entities. Partner is the hub; every other record points back to it.
 """
-from datetime import date
+from datetime import date, datetime
 from enum import Enum
 
 from pydantic import BaseModel
@@ -15,9 +15,27 @@ class PartnerType(str, Enum):
 
 class PartnerStatus(str, Enum):
     PENDING = "pending"
+    REJECTED = "rejected"
     VERIFIED = "verified"
     ACTIVE = "active"
     SUSPENDED = "suspended"
+
+
+class ReasonCode(str, Enum):
+    CERT_EXPIRED = "cert_expired"
+    CERT_MISSING = "cert_missing"
+    PARTNER_NOT_ACTIVE = "partner_not_active"
+    DUPLICATE_PARTNER = "duplicate_partner"
+    VERIFICATION_FAILED = "verification_failed"
+    FRAUD_REVIEW = "fraud_review"
+
+
+class PayoutStatus(str, Enum):
+    PENDING = "pending"
+    HELD = "held"  # earned, but waiting for the partner to be cleared
+    PAID = "paid"
+    REJECTED = "rejected"
+    CLAWED_BACK = "clawed_back"
 
 
 class Partner(BaseModel):
@@ -27,9 +45,9 @@ class Partner(BaseModel):
     phone: str
     email: str
     pan_or_reg_number: str  # PAN for individuals, registration number for entities
+    region: str
     status: PartnerStatus
     registered_at: date
-    dedup_fingerprint: str  # hash of name + phone + PAN, used to catch duplicate onboarding
     risk_score: float  # 0 to 1, feeds the approval decision
 
 
@@ -48,7 +66,7 @@ class ComplianceRecord(BaseModel):
     certification_type: str  # e.g. IRDAI POSP certificate, product training
     issued_date: date
     expiry_date: date
-    is_active: bool  # False once expired; this is what blocks payouts
+    # No is_active flag: validity is worked out from the dates, so it can never be out of date
 
 
 class Transaction(BaseModel):
@@ -58,7 +76,8 @@ class Transaction(BaseModel):
     amount: float
     customer_id: str
     transacted_at: date
-    status: str  # completed / cancelled / lapsed
+    status: str  # completed / cancelled / lapsed / blocked
+    reason_code: ReasonCode | None = None  # set when blocked
 
 
 class Payout(BaseModel):
@@ -67,7 +86,8 @@ class Payout(BaseModel):
     transaction_id: str  # -> Transaction
     commission_rate: float
     commission_amount: float
-    payout_status: str  # pending / paid / clawed_back
+    payout_status: PayoutStatus
+    reason_code: ReasonCode | None = None  # set when held or rejected
     is_renewal: bool  # decides which commission rate applies
 
 
@@ -79,3 +99,15 @@ class FraudFlag(BaseModel):
     detected_at: date
     related_transaction_id: str | None
     resolved: bool
+
+
+class StatusChange(BaseModel):
+    """One row for every change of partner status, so there is always an answer to 'who did this, and why?'"""
+
+    change_id: str
+    partner_id: str  # -> Partner
+    from_status: PartnerStatus
+    to_status: PartnerStatus
+    changed_at: datetime
+    changed_by: str  # "system" or an admin's ID
+    reason: str
