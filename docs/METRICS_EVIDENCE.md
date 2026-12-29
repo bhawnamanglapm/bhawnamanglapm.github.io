@@ -10,9 +10,7 @@ labeled as owner-reported.
 
 | # | Claim as shown | Where | Evidence in this repo | Owner: source and date |
 |---|---|---|---|---|
-| 1 | SmartSites turnaround 10 days to 2 days; 30+ concurrent projects; 40-person team | `index.html`, chatbot prompt | None | |
-| 2 | 20+ training sessions for 30+ employees | `index.html`, chatbot prompt | None | |
-| 3 | Tooling negotiation, about 50% cost reduction | `index.html` | None; not in the chatbot prompt | |
+| 1–3 | Removed 29 Dec 2026 at the owner's request | none | n/a | |
 | 4 | Partner Portal adoption 2% to 45% (owner confirmed, 23 Dec 2026) | `index.html` | None | |
 | 5 | Removed 23 Dec 2026: FD booking 7 days to 1 day. Owner confirmed the figure measures partner onboarding (row 6) | none | n/a | |
 | 6 | Partner Onboarding turnaround 7 days to 1 day (86%) | `index.html`, `README.md` | None | |
@@ -32,7 +30,7 @@ visitors get a different answer from the chatbot than from the page. The rows ma
 | Topic | Page says | Chatbot prompt says |
 |---|---|---|
 | Adoption baseline, 7-day to 1-day label, sales efficiency and fraud risk | Resolved 23 Dec 2026 | Resolved in `worker.js`; live only after `wrangler deploy` |
-| Page-only claims the chatbot lacks | 40% self-service gain, 50% tooling saving | Not mentioned |
+| Page-only claims the chatbot lacks | 40% self-service gain | Not mentioned |
 | Contact phone number | Shown on the page | In the prompt, so the chatbot can repeat it |
 
 ## 3. Modeled and simulated figures (labeled as such on the page)
